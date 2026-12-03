@@ -162,7 +162,7 @@ export default function LocketDeck() {
           </dl>
         </div>
         <Value
-          dev="Find “Holds two photos” in the page text."
+          dev="Press Ctrl+F and search for “Holds two photos.” Text in a picture won’t show up."
           reuse="Check key facts on each product page we build."
           client="Shoppers can tell if it’s the right product before they buy."
         />
@@ -174,7 +174,8 @@ export default function LocketDeck() {
           <p className="label">2 of 6 · Privacy</p>
           <h2 id="privacy-title">I said no. Did the store listen?</h2>
           <p className="takeaway">
-            <strong>Yes.</strong> I can still shop after I decline optional tracking.
+            <strong>Yes.</strong> I can still shop after I decline optional tracking, like ad
+            cookies.
           </p>
         </header>
         <div className="split examples">
@@ -190,8 +191,8 @@ export default function LocketDeck() {
           </div>
         </div>
         <Value
-          dev="Compare what gets sent after Accept and Decline."
-          reuse="Save what each store sends so we can spot changes."
+          dev="In the browser’s Network tab, compare what the page sends after Accept and after Decline."
+          reuse="Keep a list of the tracking tools each store loads, so we notice when a new one shows up."
           client="Shoppers can say no to tracking and still buy."
         />
       </Slide>
@@ -202,7 +203,8 @@ export default function LocketDeck() {
           <p className="label">3 of 6 · A/B testing</p>
           <h2 id="tests-title">Which button makes it easier for me?</h2>
           <p className="takeaway">
-            <strong>Test both labels.</strong> See which one helps more shoppers finish.
+            <strong>Show half the shoppers each label.</strong> See which one helps more of them
+            finish.
           </p>
         </header>
         <figure className="evidence">
@@ -228,7 +230,7 @@ export default function LocketDeck() {
         </figure>
         <Value
           dev="Choose what to count before the test. Here, it’s orders."
-          reuse="Save the result so we can build on it."
+          reuse="Write down what we tested and what won, so we don’t test it twice."
           client="A clear reason to ship the change or hold it."
         />
       </Slide>
@@ -269,7 +271,7 @@ export default function LocketDeck() {
         </div>
         <Value
           dev="Tap Add to bag while the page loads on a phone."
-          reuse="Run the same mobile check on other themes."
+          reuse="Run the same phone check on every store."
           client="Shoppers add what they meant to."
         />
       </Slide>
@@ -279,6 +281,10 @@ export default function LocketDeck() {
         <header className="slide-heading">
           <p className="label">5 of 6 · Accessibility</p>
           <h2 id="keyboard-title">How do I know it’s in my bag?</h2>
+          <p className="takeaway">
+            A <strong>screen reader</strong> reads the page out loud for shoppers who can’t see the
+            screen.
+          </p>
         </header>
         <div className="split evidence screen-reader">
           <figure>
@@ -309,7 +315,7 @@ export default function LocketDeck() {
           <dl className="steps">
             <div>
               <dt>Name it</dt>
-              <dd>Say “Add to bag.”</dd>
+              <dd>The button says “Add to bag.”</dd>
             </div>
             <div>
               <dt>Reach it</dt>
@@ -319,12 +325,12 @@ export default function LocketDeck() {
             </div>
             <div>
               <dt>Confirm it</dt>
-              <dd>Read out what went into the bag.</dd>
+              <dd>The page reads out what went into the bag.</dd>
             </div>
           </dl>
         </div>
         <Value
-          dev="Use Tab and Enter. Listen for what went in."
+          dev="Turn on a screen reader. Use Tab and Enter, and listen for what went in."
           reuse="Share fixes for buttons and forms across stores."
           client="More shoppers can buy without asking for help."
         />
@@ -350,7 +356,7 @@ export default function LocketDeck() {
             </div>
             <div>
               <strong className="metric">44%</strong>
-              <p>said they’d switch to another business after hitting a barrier.</p>
+              <p>said they’d switch to another store after hitting a problem.</p>
             </div>
             <p className="small">
               <a href="https://afb.org/research-and-initiatives/bdis-series/barriers-digital-inclusion-survey/executive-summary">
@@ -391,14 +397,14 @@ export default function LocketDeck() {
           </div>
           <div className="example">
             <p className="label">What the team should see</p>
-            <h3>One purchase event</h3>
+            <h3>One purchase in Google Analytics</h3>
             <p>Same order ID · #1042</p>
           </div>
         </div>
         <Value
-          dev="Reload the confirmation. Check that #1042 counts once."
-          reuse="Repeat the order check after tracking changes."
-          client="Reliable purchase counts to help decide where to spend."
+          dev="Reload the order confirmation page. Check that #1042 still counts once."
+          reuse="Run the same test order after any tracking change."
+          client="Sales numbers they can trust when deciding where to spend on ads."
         />
       </Slide>
 
@@ -407,8 +413,8 @@ export default function LocketDeck() {
           <p className="label">How we use this at NoTambourine</p>
           <h2 id="snapshot-title">Is it getting easier to shop here?</h2>
           <p className="takeaway">
-            One check before we ship can become a{' '}
-            <strong>weekly snapshot the client can use</strong>.
+            One check before we ship can become a <strong>weekly snapshot</strong>: a short report
+            the client can use.
           </p>
         </header>
         <div className="split evidence snapshot">
@@ -491,8 +497,8 @@ export default function LocketDeck() {
           <li>
             “I placed one order. What if your report counts it twice?”
             <p className="answer">
-              <strong>Answer.</strong> Check the order IDs. Did two tags send it, or did one send it
-              again on reload?
+              <strong>Answer.</strong> Check the order ID. Did two tracking scripts send it, or did
+              a page reload send it again?
             </p>
           </li>
         </ol>

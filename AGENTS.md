@@ -59,6 +59,8 @@ preview`, print the talk's slides and notes pages to PDF (Chrome, no headers), a
 - One component per file when it's exported (oxlint's fast-refresh rule enforces it).
 - Comments only for a decision that isn't obvious from the code.
 - Plain, short English in the UI and docs. No em dashes.
+- Slides are for juniors too: explain a term the first time it appears (screen reader, SEO,
+  tracking scripts), and make every "Dev check" something a person can do right now.
 - Accessibility: every image has real alt text, every slide is labelled by its heading, videos
   have an `aria-label`, and focus stays visible.
 
