@@ -514,7 +514,8 @@ export default function LocketDeck() {
               choices.
             </p>
             <p className="next-preview">
-              What’s one check you’ll try on your next preview? Run it and share what happened.
+              Which check will you try on your next store preview? Try it, then post what happened
+              in Slack.
             </p>
             <p className="small">
               <Link className="screen-only" to={`${paths.notes}#learn`}>

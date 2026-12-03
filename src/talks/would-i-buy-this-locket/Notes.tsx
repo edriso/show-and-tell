@@ -144,8 +144,9 @@ export default function LocketNotes() {
           <time>9:40</time>
           <div>
             <strong>14 · Would I shop here again?</strong>
-            “I’d shop here again if I could find it, buy it and trust the store. On your next
-            preview, pick one check. Run it and share what happened. Thanks.” Finish at 10:00.
+            “I’d shop here again if I could find it, buy it and trust the store. On your next store
+            preview, pick one of the six checks. Try it, then post what happened in Slack. Thanks.”
+            Finish at 10:00.
           </div>
         </li>
       </ol>
