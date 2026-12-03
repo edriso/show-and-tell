@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen reader shopping demo</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; padding: 36px 52px; background: #f8f7f2; color: #182520; font: 22px/1.35 Ubuntu, sans-serif; }
+  header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 26px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: 42px; }
+  h2 { font-size: 30px; }
+  header p { color: #16614b; font-weight: bold; font-size: 18px; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  article { border-radius: 16px; padding: 24px; background: white; border: 2px solid #d6ded6; }
+  article p { margin-top: 9px; }
+  button { margin-top: 20px; min-height: 50px; min-width: 60px; padding: 9px 18px; border: 0; border-radius: 9px; background: #16614b; color: white; font: inherit; font-weight: bold; cursor: pointer; }
+  button:focus-visible { outline: 4px solid #2276d4; outline-offset: 4px; }
+  .message { min-height: 32px; margin: 14px 0 0; color: #16614b; font-weight: bold; }
+  .message a { color: inherit; }
+  .message a:focus-visible { outline: 3px solid #2276d4; outline-offset: 3px; }
+  .caption { min-height: 70px; background: #132c24; color: #e2f4e9; padding: 16px 24px; border-radius: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<header><h1>Heart Locket</h1><p>Orca screen reader · demo store</p></header>
+<main>
+  <article>
+    <h2>Icon-only button</h2>
+    <p>Holds two photos · $129</p>
+    <button id="unnamed"><span aria-hidden="true">+</span></button>
+    <p class="message" id="silent"></p>
+  </article>
+  <article>
+    <h2>Button with a name</h2>
+    <p>Holds two photos · $129</p>
+    <button id="named">Add to bag</button>
+    <p class="message"><a id="announced" href="#bag" hidden>Heart Locket added to bag. View bag.</a></p>
+  </article>
+</main>
+<p class="caption" aria-hidden="true" id="caption">Use Tab to reach the first button.</p>
+<section id="bag" hidden aria-labelledby="bag-title">
+  <h2 id="bag-title" tabindex="-1">Bag · 1 Heart Locket</h2>
+</section>
+<script>
+  const unnamed = document.querySelector('#unnamed');
+  const named = document.querySelector('#named');
+  const caption = document.querySelector('#caption');
+  unnamed.addEventListener('focus', () => caption.textContent = 'Orca: “…push button.”');
+  named.addEventListener('focus', () => caption.textContent = 'Orca: “Add to bag, push button.”');
+  unnamed.addEventListener('click', () => {
+    document.querySelector('#silent').textContent = 'Heart Locket added to bag.';
+    caption.textContent = 'The message appears on screen. Orca gives no confirmation.';
+  });
+  named.addEventListener('click', () => {
+    const confirmation = document.querySelector('#announced');
+    confirmation.hidden = false;
+    caption.textContent = 'Press Tab to go to the bag link.';
+  });
+  document.querySelector('#announced').addEventListener('focus', () => {
+    caption.textContent = 'Orca: “Heart Locket added to bag. View bag.”';
+  });
+  document.querySelector('#announced').addEventListener('click', event => {
+    event.preventDefault();
+    document.querySelector('#bag').hidden = false;
+    document.querySelector('#bag-title').focus();
+  });
+</script>
+</body>
+</html>

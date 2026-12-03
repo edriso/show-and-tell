@@ -1,0 +1,19 @@
+/* Site-wide basics only. Each talk brings its own theme from its folder. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-loading {
+  margin: 40px;
+  font:
+    16px system-ui,
+    sans-serif;
+  color: #666;
+}

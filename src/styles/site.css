@@ -1,0 +1,92 @@
+/* The home and not-found pages. Talks have their own themes. */
+:root {
+  color-scheme: light dark;
+}
+
+.site {
+  --site-bg: light-dark(#fbfaf8, #16141c);
+  --site-fg: light-dark(#1d1b22, #ecebf0);
+  --site-muted: light-dark(#5d5a66, #a9a6b3);
+  --site-line: light-dark(#e4e1ea, #2e2b37);
+  --site-accent: light-dark(#5b36a8, #c3abff);
+
+  min-height: 100vh;
+  background: var(--site-bg);
+  color: var(--site-fg);
+  font:
+    17px/1.55 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+
+  & h1 {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  & a {
+    color: var(--site-accent);
+    text-underline-offset: 0.2em;
+  }
+  & :focus-visible {
+    outline: 3px solid var(--site-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+.site-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+
+.site-header p {
+  margin: 8px 0 0;
+  color: var(--site-muted);
+}
+
+.talk-list {
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.talk {
+  padding: 28px 0;
+  border-top: 1px solid var(--site-line);
+
+  & h2 {
+    margin: 4px 0 8px;
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  & h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  & h2 a:hover {
+    text-decoration: underline;
+  }
+  & > p {
+    margin: 0;
+  }
+}
+
+.talk-meta {
+  color: var(--site-muted);
+  font-size: 14px;
+}
+
+.talk-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Layout shift demo</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Ubuntu", sans-serif; background: #fff; color: #1c1c1c; width: 420px; height: 760px; overflow: hidden; position: relative; }
+  .label { margin: 0; padding: 12px 18px; font-size: 18px; font-weight: 700; background: #efeae2; }
+  .label.a { color: #b3261e; } .label.b { color: #0f7a4a; }
+  header { display: flex; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid #eee; font-weight: 700; }
+  .slot.reserve { min-height: 64px; background: #f6f2ec; }
+  .promo { height: 64px; background: linear-gradient(90deg, #1d2a5a, #3446c9); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; }
+  main { padding: 14px 18px; }
+  .img { height: 210px; overflow: hidden; border-radius: 12px; background: linear-gradient(160deg, #f5ece0, #ede1cf); display: flex; align-items: center; justify-content: center; }
+  h1 { font-size: 22px; margin: 12px 0 4px; } .p { font-size: 20px; font-weight: 700; margin: 0 0 12px; }
+  .btn { display: block; width: 100%; height: 52px; border-radius: 26px; font-size: 17px; font-weight: 700; font-family: inherit; margin-bottom: 12px; border: 0; cursor: pointer; }
+  .wrap { background: #fff; border: 2px solid #1c1c1c; color: #1c1c1c; }
+  .add { background: #1c1c1c; color: #fff; }
+  .finger { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: rgba(52,70,201,.35); border: 3px solid #3446c9; pointer-events: none; transform: translate(-50%, -50%); left: 340px; top: 740px; transition: left .9s ease, top .9s ease; z-index: 5; }
+  .finger.tap { animation: tap .35s ease; } @keyframes tap { 50% { transform: translate(-50%, -50%) scale(.6); } }
+  .toast { position: absolute; left: 18px; right: 18px; bottom: 74px; padding: 12px 14px; border-radius: 10px; font-weight: 700; font-size: 16px; opacity: 0; transition: opacity .2s; z-index: 6; }
+  .toast.show { opacity: 1; } .toast.bad { background: #fbeceb; color: #7d1a14; } .toast.good { background: #e6f4ec; color: #0b5735; }
+  .meter { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: #1d2030; color: #eef0f8; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 15px; }
+  .meter b { font-family: "Ubuntu Mono", monospace; font-size: 24px; } .meter b.bad { color: #ff9b8f; } .meter b.good { color: #8fe3b4; }
+</style></head><body>
+<p class="label" id="label"></p>
+<header><span>Acme Jewelry</span><span>Bag (0)</span></header>
+<div class="slot" id="slot"></div>
+<main>
+  <div class="img"><svg width="120" height="105" viewBox="0 0 120 105" aria-hidden="true"><path d="M60 100 C20 70 4 52 4 30 C4 14 16 4 31 4 C44 4 54 12 60 22 C66 12 76 4 89 4 C104 4 116 14 116 30 C116 52 100 70 60 100Z" fill="#d9ab52" stroke="#97681c" stroke-width="2.5"/></svg></div>
+  <h1>Heart Locket</h1><p class="p">$129</p>
+  <button class="btn wrap" id="wrap">Add gift wrap, +$12</button>
+  <button class="btn add" id="add">Add to bag</button>
+</main>
+<div class="finger" id="finger"></div>
+<div class="toast" id="toast"></div>
+<div class="meter"><span>Layout shift score (CLS), measured live</span><b id="cls">0.00</b></div>
+<script>
+  const reserve = new URLSearchParams(location.search).get('reserve') === '1';
+  const label = document.getElementById('label');
+  label.textContent = reserve ? 'Space kept for the photo and banner' : 'Photo and banner load late';
+  if (!reserve) document.querySelector('.img').style.height = '0px';
+  label.className = 'label ' + (reserve ? 'b' : 'a');
+  if (reserve) document.getElementById('slot').classList.add('reserve');
+  let cls = 0;
+  new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) cls += e.value;
+    const el = document.getElementById('cls'); el.textContent = cls.toFixed(2); el.className = cls > 0.1 ? 'bad' : 'good'; }).observe({ type: 'layout-shift', buffered: true });
+  const toast = (t, ok) => { const el = document.getElementById('toast'); el.textContent = t; el.className = 'toast show ' + (ok ? 'good' : 'bad'); };
+  document.getElementById('wrap').onclick = () => toast('Oops: gift wrap added, +$12. Not what they tapped for.', false);
+  document.getElementById('add').onclick = () => toast('Added to bag. Exactly what they meant.', true);
+  window.run = () => {
+    const finger = document.getElementById('finger');
+    let x, y;
+    setTimeout(() => { document.querySelector('.img').style.height = '210px'; }, 300);
+    setTimeout(() => {
+      const r = document.getElementById('add').getBoundingClientRect();
+      x = r.left + r.width / 2; y = r.top + r.height / 2;
+      finger.style.left = x + 'px'; finger.style.top = y + 'px';
+    }, 600);
+    setTimeout(() => { document.getElementById('slot').innerHTML = '<div class="promo">Free shipping over $100</div>'; }, 1350);
+    setTimeout(() => { finger.classList.add('tap'); document.elementFromPoint(x, y)?.closest('button')?.click(); }, 1550);
+  };
+  if (new URLSearchParams(location.search).has('play')) setTimeout(window.run, 1200);
+</script></body></html>

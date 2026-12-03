@@ -1,0 +1,124 @@
+/* Presenter notes for "Would I buy this locket?". Scoped to .locket-notes. */
+.locket-notes {
+  max-width: 760px;
+  margin: 32px auto;
+  padding: 0 20px;
+  color: #1f1a2e;
+  font:
+    16px/1.47 'Ubuntu',
+    'DejaVu Sans',
+    sans-serif;
+  page: notes;
+
+  & h1,
+  & h2,
+  & p {
+    margin: 0 0 9px;
+  }
+  & h1 {
+    line-height: 1.13;
+    letter-spacing: -0.025em;
+  }
+  & h2 {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  & .label {
+    font-weight: 700;
+    font-size: 0.8em;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  & .label,
+  & a {
+    color: #5b36a8;
+  }
+  & .meta {
+    color: #554c68;
+  }
+  & .setup {
+    background: #ebe4f8;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+  }
+  & .setup p:last-child {
+    margin: 0;
+  }
+  & .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  & .timeline li {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 10px;
+    border-top: 1px solid #ddd5ea;
+    padding: 7px 0;
+    break-inside: avoid;
+  }
+  & .timeline time {
+    color: #5b36a8;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  & .timeline strong {
+    display: block;
+  }
+  & .print-only {
+    display: none;
+  }
+  & #learn {
+    margin-top: 24px;
+  }
+  & #learn ul {
+    padding-left: 1.35em;
+    margin: 0 0 14px;
+  }
+  & #learn li {
+    margin-bottom: 5px;
+    break-inside: avoid;
+  }
+}
+
+@page notes {
+  size: A4;
+  margin: 15mm 16mm;
+}
+
+@media print {
+  .locket-notes {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    font-size: 9pt;
+    line-height: 1.26;
+    print-color-adjust: exact;
+
+    & #learn {
+      break-before: page;
+      margin-top: 0;
+    }
+    & .screen-only {
+      display: none;
+    }
+    & .print-only {
+      display: inline;
+    }
+    & h1 {
+      font-size: 21pt;
+    }
+    & h2 {
+      font-size: 13pt;
+    }
+    & .timeline li {
+      grid-template-columns: 52px 1fr;
+      padding: 3px 0;
+    }
+    & .setup {
+      margin: 8px 0;
+      padding: 8px 14px;
+    }
+  }
+}

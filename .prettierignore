@@ -1,0 +1,4 @@
+dist
+package-lock.json
+# Talk files kept exactly as they were presented
+public/talks
