@@ -69,11 +69,11 @@ export default function LocketNotes() {
         <li>
           <time>0:00</time>
           <div>
-            <strong>1 · Would I buy this locket?</strong>“Today I want to take you through a small
-            shopping journey. I want a locket that holds two photos. I’m about to tap Add to bag,
-            but just before I tap, a shipping banner appears. What do you think I actually pressed?”
-            Smile and give people a few seconds to guess. “We’ll find out in a minute. But first, I
-            need to find the right locket.”
+            <strong>1 · Would I buy this locket?</strong>“Hey everyone! Today I want to take you
+            through a simple shopping journey. Let’s say I want to buy a locket that holds two
+            photos. I find the right locket. One simple tap should add it to my bag. What could
+            possibly go wrong?” Smile and pause for a moment. “We’ll come back to that. First, let’s
+            see how I could find the right locket.”
           </div>
         </li>
         <li>
