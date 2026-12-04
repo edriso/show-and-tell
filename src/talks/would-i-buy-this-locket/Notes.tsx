@@ -44,12 +44,12 @@ export default function LocketNotes() {
     <main className="locket-notes" ref={main}>
       <p className="label">NoTambourine · Learn Friday · 4 December 2026</p>
       <h1>Would I buy this locket?</h1>
-      <p className="meta">Presenter notes and team guide · Mohamed Idris · 10 minutes</p>
+      <p className="meta">Presenter notes and team guide · 10 minutes</p>
       <div className="setup">
         <p>
-          <strong>The big idea.</strong> Follow one purchase and check whether the shopper can find
-          the right product, complete the task, trust the store with their choices and leave behind
-          reliable measurement.
+          <strong>The big idea.</strong> Follow one shopper from finding a locket to choosing a
+          photo and placing an order. Then use the same steps to compare two button labels across
+          many shoppers.
         </p>
         <p>
           <strong>Presenting.</strong> Open{' '}
@@ -57,7 +57,7 @@ export default function LocketNotes() {
             the HTML deck
           </Link>{' '}
           in Chrome. Use the arrows to move and <kbd>F</kbd> for full screen. Play the tap clip on
-          slide 6. Share tab audio for the screen reader on slide 7. The{' '}
+          slide 5. Share tab audio for the screen reader on slide 6. The{' '}
           <a href={paths.file('deck.pdf')} data-local>
             deck PDF
           </a>{' '}
@@ -69,81 +69,82 @@ export default function LocketNotes() {
         <li>
           <time>0:00</time>
           <div>
-            <strong>1 to 2 · The setup</strong>“I’m buying a locket for two photos. I aim for Add to
-            bag, and a shipping banner pops in. What did I actually press?” Pause for a guess.
-            “We’ll come back to it. First, I have to find a locket that fits.”
+            <strong>1 to 2 · The setup</strong>“I need a locket for two photos. I aim for Add to bag
+            and a shipping banner pops in. What did I actually press?” Pause. “We’ll come back to
+            that tap.”
           </div>
         </li>
         <li>
-          <time>0:45</time>
+          <time>0:40</time>
           <div>
-            <strong>3 · Search and AI</strong>“‘Made for memories.’ Lovely. How many photos?” Point
-            to “Holds two photos.” Give the team one check they can do today. Can you find the fact
-            a shopper would search for in the visible product copy?
+            <strong>3 · Search and AI</strong>“I could give ChatGPT a product link and ask if two
+            photos fit. Or I could ask it to find a locket and follow up on one it finds.” Point to
+            the fact we control. “The page should say ‘Holds two photos.’”
           </div>
         </li>
         <li>
-          <time>1:35</time>
+          <time>1:45</time>
           <div>
-            <strong>4 · Privacy</strong>“I decline optional tracking cookies. Can I still add the
-            locket to my bag?” Point at the two Network captures. “Here’s the cart request in both.
-            The extra tracking request only shows up after Accept in this demo.” Save the Google
-            ping nuance for slide 17.
+            <strong>4 · Privacy</strong>“My cookie choice comes first. If I decline optional
+            tracking, can I still shop?” Point at the two cart requests and the extra request after
+            Accept. “For our measurement example, imagine I accept.”
           </div>
         </li>
         <li>
           <time>2:40</time>
           <div>
-            <strong>5 · A/B testing</strong>“B gets four more people started. Who’s shipping B on
-            Friday?” Pause. “With 100 per group, I’d stick to the plan. And if more people start but
-            fewer buy, I want to know.”
+            <strong>5 · Speed</strong>“Back to that tap. Watch the blue dot on the left.” Play the
+            clip. Pause for the demo order to land. “Well, at least shipping was free.” Point to the
+            right. “Giving the banner space keeps the tap on Add to bag.”
           </div>
         </li>
         <li>
-          <time>3:35</time>
+          <time>3:40</time>
           <div>
-            <strong>6 · Speed</strong>“Back to that tap. Watch the blue dot on the left.” Play the
-            clip and let the order message land. “Well, at least shipping was free.” Then point
-            right. “We gave the banner a space. The shopper got the action they aimed for.”
+            <strong>6 to 7 · Accessibility</strong>“Could I pick both photos and add the locket
+            without a mouse?” Play Orca with audio. Ask what it announced. On slide 7, ask what
+            happens if the photo picker needs a mouse. “In that survey, almost half of the people
+            who use websites said they’d go to another business if they had trouble using its
+            website.” Then try the whole task through test checkout.
           </div>
         </li>
         <li>
-          <time>4:40</time>
+          <time>5:00</time>
           <div>
-            <strong>7 to 8 · Accessibility</strong>“Listen for what each button is called.” Play
-            Orca with audio, then ask what they heard after each add. “Now do the whole job. Choose
-            the options, upload a photo, check the bag, finish test checkout.”
+            <strong>8 · Analytics</strong>“The store records which label I saw. What if I open the
+            chooser and cancel?” Pause. “Zero photos selected. After I choose the first valid one,
+            that’s one. If I buy and reopen my receipt, that’s still one purchase.”
           </div>
         </li>
         <li>
-          <time>6:05</time>
+          <time>6:12</time>
           <div>
-            <strong>9 · Analytics</strong>“I bought one locket. I’m reopening the receipt to check
-            the order number. How many new purchase events should go out?” Wait for “zero,” then
-            point to the ID, value and currency.
+            <strong>9 · A/B testing</strong>“Now repeat with two groups. Of 100 shoppers shown A, 20
+            chose a photo. Of 100 shown B, 24 did. Would you ship B on Friday?” Pause. “I’d follow
+            the test plan and check if orders held up.”
           </div>
         </li>
         <li>
-          <time>7:05</time>
+          <time>7:20</time>
           <div>
             <strong>10 to 11 · Take it back to work</strong>“Same five pages, same scan. Three
-            flagged pages became one.” Say what was measured, then ask everyone to pick one of the
-            six checks for their next preview.
+            flagged pages became one.” Name what was measured. Ask everyone to pick one check for
+            their next preview.
           </div>
         </li>
         <li>
           <time>8:10</time>
           <div>
             <strong>12 to 13 · Quick quiz</strong>“Pick one case. Drop the number and the first
-            thing you’d check in chat.” After a minute, show the answers and read back one response.
+            thing you’d check in chat.” After a minute, show the answers.
           </div>
         </li>
         <li>
           <time>9:35</time>
           <div>
             <strong>14 · Close</strong>“Two photos fit. My cookie choice stuck. I bought it when I
-            meant to. Next preview, pick one check. If it fails, send enough detail that I can see
-            it too.”
+            meant to. On your next preview, run one check and send enough detail that I can see what
+            happened too.”
           </div>
         </li>
       </ol>
@@ -169,16 +170,16 @@ export default function LocketNotes() {
               <a href="#g-privacy">2. Privacy</a>
             </li>
             <li>
-              <a href="#g-ab">3. A/B testing</a>
+              <a href="#g-speed">3. Speed</a>
             </li>
             <li>
-              <a href="#g-speed">4. Speed</a>
+              <a href="#g-a11y">4. Accessibility</a>
             </li>
             <li>
-              <a href="#g-a11y">5. Accessibility</a>
+              <a href="#g-analytics">5. Analytics</a>
             </li>
             <li>
-              <a href="#g-analytics">6. Analytics</a>
+              <a href="#g-ab">6. A/B testing</a>
             </li>
           </ul>
         </nav>
@@ -243,6 +244,25 @@ export default function LocketNotes() {
           answer before buying. Clear product copy gives search and answer systems a fact they can
           retrieve, and gives shoppers a way to verify it.
         </p>
+        <h3>Two ways a shopper can ask</h3>
+        <ul>
+          <li>
+            <strong>They have a link.</strong> “Does this locket hold two photos?” They paste the
+            product link. When ChatGPT can open it, it can use the product page to answer.
+          </li>
+          <li>
+            <strong>They’re still looking.</strong> “Find a heart locket that holds two photos.”
+            ChatGPT can search the web, share links and answer follow-up questions about the
+            products it finds.
+          </li>
+        </ul>
+        <p>
+          <strong>What AEO means here.</strong> Answer engine optimization means making a fact like
+          “Holds two photos” clear enough for an answer tool to find and use. A crawler is software
+          that visits public pages to help search find them. OpenAI’s search crawler can help a page
+          appear in ChatGPT Search. When you ask about a specific page, ChatGPT may visit it as part
+          of your request. A clear public page gives either path something to work with.
+        </p>
         <h3>Check it on your next product page</h3>
         <ol>
           <li>
@@ -276,6 +296,10 @@ export default function LocketNotes() {
           before they open the customizer?
         </p>
         <p className="references">
+          <a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt">
+            How ChatGPT searches the web
+          </a>{' '}
+          ·{' '}
           <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">
             Google Search and generative AI
           </a>{' '}
@@ -349,78 +373,8 @@ export default function LocketNotes() {
         </p>
       </section>
 
-      <section className="check" id="g-ab" aria-labelledby="g-ab-title">
-        <h2 id="g-ab-title">3 · A/B testing</h2>
-        <p className="rule">
-          <strong>Why it matters.</strong> A label may sound clearer in a meeting. A randomized test
-          tells us whether it helps eligible shoppers take the intended action.
-        </p>
-        <h3>Write the plan before launch</h3>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Decision</th>
-              <th scope="col">Locket example</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Hypothesis</th>
-              <td>“Add your photo” makes the next step clear and increases photo starts.</td>
-            </tr>
-            <tr>
-              <th scope="row">Assignment</th>
-              <td>
-                Random 50/50 split of eligible locket shoppers. Keep each shopper’s assigned label
-                on return.
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Primary metric</th>
-              <td>
-                Share of eligible assigned shoppers who start adding a photo, measured once per
-                shopper.
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Guardrail</th>
-              <td>
-                Watch order conversion for evidence that extra starts come at the expense of orders.
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Stopping rule</th>
-              <td>
-                Agree on the sample size and schedule based on traffic, normal shopping cycles and
-                the minimum lift worth detecting.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <p>
-          <strong>Worked example.</strong> 20 of 100 for A and 24 of 100 for B is a difference of
-          four percentage points. A simple approximate 95% interval for the difference is about −7
-          to +15 points. A fixed-horizon test designed around 20% vs 24% would need about 1,700 per
-          group at 5% significance and 80% power.
-        </p>
-        <p>
-          <strong>Record.</strong> Group sizes, conversion rates, uncertainty, guardrail results and
-          the decision. Investigate an unexpected group split. If the experiment ends
-          inconclusively, write that down.
-        </p>
-        <p className="references">
-          <a href="https://www.microsoft.com/en-us/research/publication/online-experimentation-at-microsoft/">
-            Microsoft Research on online experiments
-          </a>{' '}
-          ·{' '}
-          <a href="https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/">
-            Diagnosing sample ratio mismatch
-          </a>
-        </p>
-      </section>
-
       <section className="check" id="g-speed" aria-labelledby="g-speed-title">
-        <h2 id="g-speed-title">4 · Speed and stability</h2>
+        <h2 id="g-speed-title">3 · Speed and stability</h2>
         <p className="rule">
           <strong>Why it matters.</strong> Slow content delays the decision. A slow interaction can
           prompt a repeat tap. An unexpected shift can turn an Add to bag tap into a simulated $129
@@ -485,7 +439,7 @@ export default function LocketNotes() {
       </section>
 
       <section className="check" id="g-a11y" aria-labelledby="g-a11y-title">
-        <h2 id="g-a11y-title">5 · Accessibility</h2>
+        <h2 id="g-a11y-title">4 · Accessibility</h2>
         <p className="rule">
           <strong>Why it matters.</strong> A shopper needs to choose, customize and buy
           independently. An unnamed button or silent update can block that task even when a mouse
@@ -520,8 +474,14 @@ export default function LocketNotes() {
         </p>
         <p>
           <strong>Record.</strong> Browser and assistive technology, exact keystrokes, what you
-          heard and where the task stopped. In the AFB survey on slide 8, the percentages describe
-          survey respondents.
+          heard and where the task stopped.
+        </p>
+        <p>
+          <strong>What 44% means.</strong> Among website users in the American Foundation for the
+          Blind survey, about 4 in 10 said they would go to another business if they ran into an
+          accessibility problem on a website. The survey included people who are blind, have low
+          vision, or are deafblind. It asked what they would do. The photo picker example shows what
+          one such problem might look like.
         </p>
         <p className="references">
           <a href="https://www.w3.org/WAI/test-evaluate/preliminary/">W3C Easy Checks</a> ·{' '}
@@ -536,13 +496,34 @@ export default function LocketNotes() {
       </section>
 
       <section className="check" id="g-analytics" aria-labelledby="g-analytics-title">
-        <h2 id="g-analytics-title">6 · Analytics</h2>
+        <h2 id="g-analytics-title">5 · Analytics</h2>
         <p className="rule">
           <strong>Why it matters.</strong> A duplicate purchase can inflate reported revenue or
           apparent ad performance. A missing purchase can make a good channel look weak. A known
           test order lets us follow the measurement from end to end.
         </p>
-        <h3>Trace one purchase end to end</h3>
+        <h3>Trace the same shopper before they buy</h3>
+        <ol>
+          <li>
+            In the{' '}
+            <a href={`${paths.file('demos/network.html')}?variant=B#photo-step`} data-local>
+              local lab
+            </a>
+            , accept optional cookies and show the photo step. Network records{' '}
+            <code>experiment_exposure</code> with the button version.
+          </li>
+          <li>
+            Open the chooser and cancel. Confirm that zero <code>photo_selected</code> requests
+            appeared. Reopen it and pick the sample. Check for one request with the same version.
+            Selecting a replacement doesn’t count as another first photo.
+          </li>
+          <li>
+            On a store, agree on the event names with the tracking owner. Send the version and
+            action using consent-aware tracking. Keep photos and filenames out of measurement.
+            Verify the chosen event in the reporting tool before using it for an experiment.
+          </li>
+        </ol>
+        <h3>Trace the purchase</h3>
         <ol>
           <li>
             Use an approved test store and payment method, with the consent state appropriate for
@@ -581,6 +562,10 @@ export default function LocketNotes() {
           and order definition before investigating a gap.
         </p>
         <p className="references">
+          <a href="https://developers.google.com/analytics/devguides/collection/ga4/events">
+            GA4 event setup
+          </a>{' '}
+          ·{' '}
           <a href="https://developers.google.com/analytics/devguides/collection/ga4/ecommerce">
             GA4 ecommerce events and value
           </a>{' '}
@@ -588,6 +573,93 @@ export default function LocketNotes() {
           <a href="https://support.google.com/analytics/answer/7201382">DebugView</a> ·{' '}
           <a href="https://shopify.dev/docs/api/web-pixels-api/standard-events/checkout_completed">
             Shopify checkout_completed
+          </a>
+        </p>
+      </section>
+
+      <section className="check" id="g-ab" aria-labelledby="g-ab-title">
+        <h2 id="g-ab-title">6 · A/B testing</h2>
+        <p className="rule">
+          <strong>Why it matters.</strong> A label may sound clearer in a meeting. A randomized test
+          tells us whether it helps shoppers in the test take the action you’re measuring.
+        </p>
+        <p>
+          <strong>How analytics and A/B testing fit together.</strong> Analytics records the label
+          shown and the first valid photo selected. The A/B test decides who sees each label and
+          compares the share who selected a photo. Use shoppers you can measure under the store’s
+          consent rules. Apply the same rule to both groups.
+        </p>
+        <h3>Write the plan before launch</h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Decision</th>
+              <th scope="col">Locket example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Hypothesis</th>
+              <td>
+                “Add your photo” makes the next step clear and increases the share who choose a
+                photo.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Assignment</th>
+              <td>
+                Split the locket shoppers in the test at random. Keep each person on their assigned
+                label when they return. Both labels open the same chooser.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Primary metric</th>
+              <td>
+                Unique shoppers who choose a first valid photo divided by unique shoppers shown that
+                label, using the same measurement rules for both.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Guardrail</th>
+              <td>
+                Compare the share who place an order too. More photo selections only help if
+                shoppers can still get through checkout.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Stopping rule</th>
+              <td>
+                Agree on the sample size and schedule based on traffic, normal shopping cycles and
+                the minimum lift worth detecting.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Where to see it in GA4.</strong> Register the version field so it’s available in
+          reports. In Explore, create a closed Funnel exploration. Start with “label shown,” then
+          “photo selected.” Compare A and B under the same dates and follow-up window. Check order
+          rate separately against everyone shown each label.
+        </p>
+        <p>
+          <strong>Worked example.</strong> 20 of 100 for A and 24 of 100 for B is a difference of
+          four percentage points. A simple approximate 95% interval for the difference is about −7
+          to +15 points. A fixed-horizon test designed around 20% vs 24% would need about 1,700 per
+          group at 5% significance and 80% power.
+        </p>
+        <p>
+          <strong>Record.</strong> How many shoppers saw each label, how many chose a photo, how
+          many ordered and how certain the result is. Investigate an unexpected group split. If the
+          experiment ends inconclusively, write that down.
+        </p>
+        <p className="references">
+          <a href="https://www.microsoft.com/en-us/research/publication/online-experimentation-at-microsoft/">
+            Microsoft Research on online experiments
+          </a>{' '}
+          · <a href="https://support.google.com/analytics/answer/9327974">GA4 Funnel exploration</a>{' '}
+          ·{' '}
+          <a href="https://support.google.com/analytics/answer/14239696">
+            Report on the version field
           </a>
         </p>
       </section>

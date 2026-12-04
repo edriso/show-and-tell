@@ -241,17 +241,6 @@
   .examples p:not(.label) {
     color: var(--subtle);
   }
-  .product-fact {
-    display: grid;
-    gap: 14px;
-    padding: 28px;
-  }
-  .product-fact h3 {
-    font-size: 46px;
-  }
-  .product-fact p:last-child {
-    color: var(--subtle);
-  }
   .examples .demo-button {
     display: inline-block;
     justify-self: start;
@@ -363,6 +352,49 @@
     font-size: 80px;
   }
 
+  /* Search: two ways a shopper asks, and the fact the page should state. */
+  .prompt-pair {
+    margin-block: auto;
+    gap: 16px;
+  }
+  .prompt-pair .example {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    min-height: 164px;
+  }
+  .prompt-pair h3 {
+    font-size: 30px;
+  }
+  .prompt-pair p:not(.label) {
+    font-size: 21px;
+    max-width: none;
+  }
+  .search-fact {
+    max-width: none;
+    padding: 11px 15px;
+    border-radius: 8px;
+    font-size: 21px;
+    background: var(--soft-olive);
+  }
+  .event-list {
+    display: grid;
+    gap: 11px;
+  }
+  .event-list div {
+    border-left: 3px solid var(--line);
+    padding-left: 12px;
+  }
+  .event-list dt {
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .event-list dd {
+    margin-top: 2px;
+    color: var(--subtle);
+    font-size: 19px;
+  }
+
   /* Privacy and analytics: real DevTools captures from the local network lab. */
   .network-pair {
     gap: 16px;
@@ -394,37 +426,6 @@
   }
   .network-single figcaption {
     padding: 0 12px 9px;
-  }
-  .fact-compare .example {
-    display: grid;
-    gap: 10px;
-    align-content: center;
-    min-height: 185px;
-  }
-  .fact-compare .example h3 {
-    font-size: 36px;
-  }
-  .fact-compare .example:first-child {
-    grid-template-columns: 93px 1fr;
-    align-items: center;
-    gap: 16px;
-  }
-  .fact-compare .example:first-child h3 {
-    font-size: 30px;
-  }
-  .locket-detail {
-    width: 93px;
-    height: 93px;
-    border-radius: 12px;
-    position: relative;
-    overflow: hidden;
-  }
-  .locket-detail img {
-    position: absolute;
-    top: -17px;
-    left: -38px;
-    width: 170px;
-    max-width: none;
   }
   .bars {
     max-width: none;

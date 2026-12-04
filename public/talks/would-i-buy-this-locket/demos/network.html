@@ -19,6 +19,8 @@
   button[aria-pressed="true"] { color: white; background: #4c5d22; }
   button:disabled { opacity: .55; cursor: default; }
   :focus-visible { outline: 3px solid #2764a8; outline-offset: 3px; }
+  dialog { max-width: min(460px, 90vw); padding: 20px; color: inherit; border: 1px solid #657a38; border-radius: 12px; }
+  dialog::backdrop { background: #272d1d70; }
   output { display: block; min-height: 1.5em; font-weight: 600; }
 </style>
 </head>
@@ -36,9 +38,25 @@
     <button type="button" id="add" disabled>Add Heart Locket to bag</button>
     <output id="bag" aria-live="polite">Choose whether to allow optional cookies.</output>
   </div>
+  <div class="panel" id="photo-step">
+    <h2>From button label to photo selected</h2>
+    <p>Accept optional cookies. Show the photo step, then try closing the chooser and picking the sample. Compare the requests. Use a fresh page to see each label.</p>
+    <p><a href="network.html?variant=A#photo-step">Preview version A</a> · <a href="network.html?variant=B#photo-step">Preview version B</a></p>
+    <button type="button" id="show-photo" disabled>Show photo step</button>
+    <button type="button" id="open-photo" hidden></button>
+    <output id="photo-status" aria-live="polite"></output>
+    <dialog id="photo-chooser" aria-labelledby="chooser-title">
+      <h2 id="chooser-title">Choose the first photo</h2>
+      <p>Pick the sample to stand in for a photo the store accepts.</p>
+      <form method="dialog" class="actions">
+        <button value="cancel" autofocus>Cancel</button>
+        <button value="sample">Use sample photo</button>
+      </form>
+    </dialog>
+  </div>
   <div class="panel">
     <h2>One purchase event</h2>
-    <p>Choose Accept and clear the log. Place a demo order, then revisit its confirmation. Select the purchase request and open Payload.</p>
+    <p>Accept optional cookies and add the locket to the bag above. Clear the log, place a demo order, then revisit its confirmation. Select the purchase request and open Payload.</p>
     <div class="actions">
       <button type="button" id="order" disabled>Place demo order</button>
       <button type="button" id="revisit" disabled>Revisit confirmation</button>
@@ -55,7 +73,17 @@
   const revisit = document.querySelector('#revisit');
   const bag = document.querySelector('#bag');
   const confirmation = document.querySelector('#confirmation');
+  const showPhoto = document.querySelector('#show-photo');
+  const openPhoto = document.querySelector('#open-photo');
+  const photoChooser = document.querySelector('#photo-chooser');
+  const photoStatus = document.querySelector('#photo-status');
+  const preview = new URLSearchParams(location.search).get('variant');
+  const randomVariant = Math.random() < 0.5 ? 'A' : 'B';
+  const variant = ['A', 'B'].includes(preview) ? preview : randomVariant;
   const requests = new Set();
+  let photoStepShown = false;
+  let exposureSent = false;
+  let firstPhotoSelected = false;
   let allowed = false;
   let count = 0;
   let ordered = false;
@@ -71,16 +99,50 @@
     image.src = `requests/${name}.gif?${params}`;
   }
 
+  function recordExposure() {
+    if (!allowed || !photoStepShown || exposureSent) return;
+    record('optional-pixel', { event: 'experiment_exposure', variant });
+    exposureSent = true;
+  }
+
   function chooseConsent(value) {
     allowed = value;
     decline.setAttribute('aria-pressed', String(!value));
     accept.setAttribute('aria-pressed', String(value));
     add.disabled = ordered;
+    showPhoto.disabled = false;
     bag.textContent = value ? 'Optional tracking accepted.' : 'Optional tracking declined.';
   }
 
   decline.addEventListener('click', () => chooseConsent(false));
   accept.addEventListener('click', () => chooseConsent(true));
+
+  showPhoto.addEventListener('click', () => {
+    photoStepShown = true;
+    openPhoto.textContent = variant === 'A' ? 'Customize' : 'Add your photo';
+    openPhoto.hidden = false;
+    openPhoto.focus();
+    showPhoto.hidden = true;
+    photoStatus.textContent = `Version ${variant} shown.`;
+    recordExposure();
+  });
+
+  openPhoto.addEventListener('click', () => {
+    photoChooser.returnValue = '';
+    photoChooser.showModal();
+  });
+
+  photoChooser.addEventListener('close', () => {
+    if (photoChooser.returnValue !== 'sample') {
+      photoStatus.textContent = 'Chooser closed without a new photo.';
+      return;
+    }
+    photoStatus.textContent = 'Sample photo selected.';
+    if (allowed && exposureSent && !firstPhotoSelected) {
+      record('optional-pixel', { event: 'photo_selected', variant });
+    }
+    firstPhotoSelected = true;
+  });
 
   add.addEventListener('click', () => {
     count += 1;
@@ -98,7 +160,10 @@
     const fields = { transaction_id: 'DEMO-1042', value: 129 * count, currency: 'USD' };
     confirmation.textContent = `Order DEMO-1042 confirmed. Merchandise value: $${fields.value}.`;
     record('cart', { event: 'order_confirmation', ...fields });
-    if (allowed) record('optional-pixel', { event: 'purchase', ...fields });
+    if (allowed) {
+      const experiment = exposureSent ? { variant } : {};
+      record('optional-pixel', { event: 'purchase', ...fields, ...experiment });
+    }
   });
 
   revisit.addEventListener('click', () => {

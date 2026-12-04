@@ -7,11 +7,10 @@ import { useTalkPaths } from '../../shared/paths'
 import brailleDisplay from './assets/img/braille-display.jpg'
 import demoShiftStart from './assets/img/demo-shift-start.png'
 import demoShift from './assets/img/demo-shift.png'
-import goodCard from './assets/img/good-card.png'
 import goodFocus from './assets/img/good-focus.png'
 import networkAccept from './assets/img/network-accept.png'
 import networkDecline from './assets/img/network-decline.png'
-import networkPurchase from './assets/img/network-purchase.png'
+import networkPhotoSelected from './assets/img/network-photo-selected.png'
 import screenReaderStill from './assets/img/screen-reader.png'
 import networkVideo from './assets/media/network.mp4'
 import screenReaderVideo from './assets/media/screen-reader.mp4'
@@ -27,25 +26,25 @@ function Remember({ children }: { children: ReactNode }) {
   )
 }
 
-/** The strip at the bottom of each check slide. */
-function Value({ why, check, keep }: { why: ReactNode; check: ReactNode; keep: ReactNode }) {
+/** The strip at the bottom of each check slide: three labelled points. */
+function Value({ items }: { items: [ReactNode, ReactNode][] }) {
   return (
     <dl className="value">
-      <div>
-        <dt>Why it matters</dt>
-        <dd>{why}</dd>
-      </div>
-      <div>
-        <dt>Check it</dt>
-        <dd>{check}</dd>
-      </div>
-      <div>
-        <dt>Keep as evidence</dt>
-        <dd>{keep}</dd>
-      </div>
+      {items.map(([term, detail], index) => (
+        <div key={index}>
+          <dt>{term}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))}
     </dl>
   )
 }
+
+const evidence = (why: ReactNode, check: ReactNode, keep: ReactNode): [ReactNode, ReactNode][] => [
+  ['Why it matters', why],
+  ['Check it', check],
+  ['Keep as evidence', keep],
+]
 
 type QA = { q: ReactNode; a: ReactNode }
 
@@ -165,39 +164,39 @@ export default function LocketDeck() {
         <header className="slide-heading">
           <h2 id="map-title">Six things that can go wrong with one locket</h2>
           <p className="takeaway">
-            From finding the locket to counting the order. Here’s what each check protects.
+            Follow one shopper from finding the locket to placing an order.
           </p>
         </header>
         <ol className="map tiles" role="list">
           <li className="tile">
             <p className="label">1 · Search &amp; AI</p>
-            <h3>Will it hold two photos?</h3>
-            <p>Clear facts help shoppers find the right product and decide if it fits.</p>
+            <h3>Can I find a locket for two photos?</h3>
+            <p>A clear answer helps people find the right product.</p>
           </li>
           <li className="tile">
             <p className="label">2 · Privacy</p>
             <h3>What happens when I decline cookies?</h3>
-            <p>The cart still needs to work, and optional tracking must follow my choice.</p>
+            <p>The cart should still work after I turn off optional tracking.</p>
           </li>
           <li className="tile">
-            <p className="label">3 · A/B testing</p>
-            <h3>Which button makes it easier for me?</h3>
-            <p>An experiment shows whether a change actually helps people move forward.</p>
-          </li>
-          <li className="tile">
-            <p className="label">4 · Speed</p>
+            <p className="label">3 · Speed</p>
             <h3>Will the button stay where I tap?</h3>
             <p>A jump can turn a tap on Add to bag into a different action.</p>
           </li>
           <li className="tile">
-            <p className="label">5 · Accessibility</p>
+            <p className="label">4 · Accessibility</p>
             <h3>Can I buy it without seeing the screen?</h3>
-            <p>People need to be able to complete the purchase independently.</p>
+            <p>I should be able to pick my photos and finish checkout on my own.</p>
           </li>
           <li className="tile">
-            <p className="label">6 · Analytics</p>
-            <h3>I placed one order. Did it count once?</h3>
-            <p>Reliable purchase events give clients better evidence for marketing decisions.</p>
+            <p className="label">5 · Analytics</p>
+            <h3>Did I pick a photo? Did I buy?</h3>
+            <p>Reliable counts show where shoppers continue or stop.</p>
+          </li>
+          <li className="tile">
+            <p className="label">6 · A/B testing</p>
+            <h3>Do more people pick a photo with B?</h3>
+            <p>A fair comparison helps us decide which label to keep.</p>
           </li>
         </ol>
       </Slide>
@@ -205,33 +204,40 @@ export default function LocketDeck() {
       <Slide topic="Search & AI" labelledBy="search-title">
         <header className="slide-heading">
           <p className="label">1 of 6 · Search &amp; AI</p>
-          <h2 id="search-title">Will it hold two photos?</h2>
-          <p className="takeaway">
-            <strong>Put the answer in visible product copy.</strong> Give shoppers a fact they can
-            find and use.
-          </p>
+          <h2 id="search-title">How could ChatGPT find this locket?</h2>
+          <p className="takeaway">Some shoppers bring a link. Others ask ChatGPT to find one.</p>
         </header>
-        <div className="split evidence fact-compare">
+        <div className="split prompt-pair">
           <div className="example cream">
-            <span className="locket-detail">
-              <img src={goodCard} alt="Heart-shaped locket illustration" />
-            </span>
-            <div>
-              <p className="label">Product copy</p>
-              <h3>Made for memories</h3>
-              <p>Lovely. How many photos fit?</p>
-            </div>
+            <p className="label">I paste a product link</p>
+            <h3>“Does this locket hold two photos?”</h3>
+            <p>When ChatGPT can open the link, it can use the product page to answer.</p>
           </div>
-          <div className="example product-fact">
-            <p className="label">Product copy with the answer</p>
-            <h3>Holds two photos</h3>
-            <p>One photo in each side of the locket.</p>
+          <div className="example">
+            <p className="label">I’m still looking</p>
+            <h3>“Find a heart locket that holds two photos.”</h3>
+            <p>
+              With web search, ChatGPT can find product pages and share links. I can ask about one
+              it finds.
+            </p>
           </div>
         </div>
+        <p className="search-fact">
+          <strong>Put “Holds two photos” in the page text.</strong> People can confirm it and search
+          tools can use it.
+        </p>
         <Value
-          why="Shoppers can decide before they order. Search and answer tools have a clear fact to pull from the page."
-          check="Find the fact on the page. On a public URL, use Search Console to check indexability."
-          keep="The URL and the exact copy. Check that relevant product markup agrees with the page."
+          items={[
+            [
+              'How search finds it',
+              'A crawler visits public web pages to help search tools find them.',
+            ],
+            [
+              'What AEO means here',
+              'Answer engine optimization means making facts easy to find and use in answers.',
+            ],
+            ['Check it', 'Open the product page. Find the same fact a shopper would ask about.'],
+          ]}
         />
       </Slide>
 
@@ -273,59 +279,17 @@ export default function LocketDeck() {
           </span>
         </p>
         <Value
-          why="People who decline analytics or ad cookies should still be able to shop."
-          check="Use fresh sessions. Record before choosing. Repeat the same cart action in both."
-          keep="Region, choice, request details and whether the cart still worked."
-        />
-      </Slide>
-
-      <Slide topic="A/B testing" labelledBy="tests-title">
-        <header className="slide-heading">
-          <p className="label">3 of 6 · A/B testing</p>
-          <h2 id="tests-title">B is ahead. Would you ship it?</h2>
-          <p className="takeaway">
-            <strong>Randomly give each shopper one label.</strong> Measure whether more start adding
-            a photo.
-          </p>
-        </header>
-        <figure className="evidence">
-          <div className="split examples">
-            <div className="example cream">
-              <p className="label">Version A</p>
-              <h3 className="demo-button">Customize</h3>
-              <p>
-                <strong>20 / 100</strong> photo starts
-              </p>
-              <div className="bars" aria-hidden="true">
-                <span style={{ width: '20%' }} />
-              </div>
-            </div>
-            <div className="example">
-              <p className="label">Version B</p>
-              <h3 className="demo-button">Add your photo</h3>
-              <p>
-                <strong>24 / 100</strong> photo starts
-              </p>
-              <div className="bars" aria-hidden="true">
-                <span style={{ width: '24%' }} />
-              </div>
-            </div>
-          </div>
-          <figcaption className="small caption">
-            Example data. B is 4 percentage points ahead. With 100 shoppers per group, keep
-            following the test plan. Watch for a drop in orders.
-          </figcaption>
-        </figure>
-        <Value
-          why="A clearer button might help shoppers start. The experiment gives the client evidence for that decision."
-          check="Set the metric, sample size and stopping rule up front. Keep every shopper in their assigned group."
-          keep="Both rates, the uncertainty, the effect on orders and the decision."
+          items={evidence(
+            'People who decline analytics or ad cookies should still be able to shop.',
+            'Close all private windows between tests. Try adding to bag with each cookie choice.',
+            'Where you tested, which option you picked and what Chrome sent.',
+          )}
         />
       </Slide>
 
       <Slide topic="Speed" labelledBy="speed-title">
         <header className="slide-heading">
-          <p className="label">4 of 6 · Speed</p>
+          <p className="label">3 of 6 · Speed</p>
           <h2 id="speed-title">Will the button stay where I tap?</h2>
         </header>
         <div className="split evidence performance">
@@ -349,15 +313,17 @@ export default function LocketDeck() {
           </div>
         </div>
         <Value
-          why="A late layout shift can turn a cart action into a purchase."
-          check="Reload on a phone and watch Add to bag as late content arrives."
-          keep="A before-and-after recording and the device or network used."
+          items={evidence(
+            'If the page jumps, I could buy the locket when I only meant to add it to my bag.',
+            'Reload on a phone and watch Add to bag as late content arrives.',
+            'A recording of the tap before and after the fix. Note the device.',
+          )}
         />
       </Slide>
 
       <Slide topic="Accessibility" labelledBy="keyboard-title">
         <header className="slide-heading">
-          <p className="label">5 of 6 · Accessibility</p>
+          <p className="label">4 of 6 · Accessibility</p>
           <h2 id="keyboard-title">How do I know it’s in my bag?</h2>
           <p className="takeaway">
             With a keyboard and <strong>screen reader</strong>, can I find the button and hear that
@@ -408,39 +374,38 @@ export default function LocketDeck() {
           </dl>
         </div>
         <Value
-          why="A shopper needs to know what went into the bag before continuing."
-          check="Use a keyboard and a screen reader. Listen for the cart update."
-          keep="The keys you pressed, where focus went and what was announced."
+          items={evidence(
+            'A shopper needs to know what went into the bag before continuing.',
+            'Pick a photo by keyboard. Add to bag and listen for the update.',
+            'Which keys you pressed, what was selected and what you heard.',
+          )}
         />
       </Slide>
 
       <Slide topic="Accessible checkout" labelledBy="impact-title">
         <header className="slide-heading">
-          <p className="label">5 of 6 · Accessibility</p>
+          <p className="label">4 of 6 · Accessibility</p>
           <h2 id="impact-title">Can I finish checkout on my own?</h2>
           <p className="takeaway">
-            Try the <strong>whole task</strong> with a keyboard and a screen reader.
+            Choose both photos, add the locket and finish test checkout with a keyboard and screen
+            reader.
           </p>
         </header>
         <div className="split evidence">
           <div className="checkout-facts">
-            <div>
-              <strong className="metric">86%</strong>
-              <p>
-                of surveyed blind, low-vision and deafblind web shoppers encountered accessibility
-                problems at least sometimes.
-              </p>
-            </div>
+            <p>
+              <strong>Imagine the photo picker only works with a mouse.</strong> If I shop using a
+              keyboard, I’m stuck before I can add the locket.
+            </p>
             <div>
               <strong className="metric">44%</strong>
-              <p>
-                of surveyed website users said they’d switch businesses after encountering an access
-                barrier.
-              </p>
+              <p>said they’d go to another business if they had trouble using its website.</p>
             </div>
             <p className="small">
+              Among people surveyed who use websites and are blind, have low vision, or are
+              deafblind.{' '}
               <a href="https://afb.org/research-and-initiatives/bdis-series/barriers-digital-inclusion-survey/executive-summary">
-                American Foundation for the Blind survey, 2023
+                American Foundation for the Blind, 2023
               </a>
             </p>
           </div>
@@ -462,33 +427,96 @@ export default function LocketDeck() {
 
       <Slide topic="Analytics" labelledBy="numbers">
         <header className="slide-heading">
-          <p className="label">6 of 6 · Analytics</p>
-          <h2 id="numbers">I placed one order. Did it count once?</h2>
+          <p className="label">5 of 6 · Analytics</p>
+          <h2 id="numbers">How do we know I chose a photo?</h2>
           <p className="takeaway">
-            <strong>Trace a test order</strong> from the store to the purchase event.
+            <strong>Analytics records what happened.</strong> Follow three moments from the same
+            locket visit.
           </p>
         </header>
         <div className="split evidence network-single">
-          <div className="example cream">
-            <p className="label">Demo order confirmed</p>
-            <h3>DEMO-1042</h3>
-            <p>Heart Locket · USD 129 merchandise value</p>
-            <p className="small">Reopen the receipt. How many new purchase events should appear?</p>
-          </div>
+          <dl className="event-list">
+            <div>
+              <dt>I see “Add your photo”</dt>
+              <dd>Record which label I saw.</dd>
+            </div>
+            <div>
+              <dt>The store accepts my first photo</dt>
+              <dd>Record “photo selected” with the same label.</dd>
+            </div>
+            <div>
+              <dt>I finish checkout</dt>
+              <dd>Record one purchase with the order ID.</dd>
+            </div>
+          </dl>
           <figure className="media-box">
             <img
-              src={networkPurchase}
-              alt="Chrome Network Payload from the local demo. Event purchase, transaction ID DEMO-1042, value 129 and currency USD."
+              src={networkPhotoSelected}
+              alt="Chrome Network shows two demo requests. The selected request contains photo_selected and variant B."
             />
             <figcaption className="small caption">
-              Local example request. On a store, also check GA4 DebugView.
+              The demo sends “photo selected” and the label shown. It keeps the photo private.{' '}
+              <a
+                className="screen-only"
+                href={`${paths.file('demos/network.html')}?variant=B#photo-step`}
+              >
+                Try it
+              </a>
             </figcaption>
           </figure>
         </div>
         <Value
-          why="A duplicate can inflate reported sales and skew where clients spend."
-          check="Inspect the purchase, its destination and its fields. Reopen the confirmation."
-          keep="Order ID, event fields, send count and DebugView result."
+          items={evidence(
+            'Reliable counts tell us where shoppers stop.',
+            'Open and cancel the chooser. That should count as zero photos selected.',
+            'Check which label was recorded. Reopen the receipt and look for a second purchase.',
+          )}
+        />
+      </Slide>
+
+      <Slide topic="A/B testing" labelledBy="tests-title">
+        <header className="slide-heading">
+          <p className="label">6 of 6 · A/B testing</p>
+          <h2 id="tests-title">B gets more people to pick a photo. Ship it?</h2>
+          <p className="takeaway">
+            <strong>Same locket. Same photo chooser.</strong> Randomly show each shopper one button
+            label.
+          </p>
+        </header>
+        <figure className="evidence">
+          <div className="split examples">
+            <div className="example cream">
+              <p className="label">Version A</p>
+              <h3 className="demo-button">Customize</h3>
+              <p>
+                <strong>20 of 100</strong> chose a photo
+              </p>
+              <div className="bars" aria-hidden="true">
+                <span style={{ width: '20%' }} />
+              </div>
+            </div>
+            <div className="example">
+              <p className="label">Version B</p>
+              <h3 className="demo-button">Add your photo</h3>
+              <p>
+                <strong>24 of 100</strong> chose a photo
+              </p>
+              <div className="bars" aria-hidden="true">
+                <span style={{ width: '24%' }} />
+              </div>
+            </div>
+          </div>
+          <figcaption className="small caption">
+            Example data. Of the shoppers who saw each label, 20% chose a photo with A and 24% with
+            B. Count each person once.
+          </figcaption>
+        </figure>
+        <Value
+          items={evidence(
+            'Analytics gives us the counts. A random split makes the two labels fair to compare.',
+            'Before starting, decide how many shoppers you need and when to stop. Count orders too.',
+            'Save how many saw each label, chose a photo and ordered.',
+          )}
         />
       </Slide>
 
@@ -497,8 +525,8 @@ export default function LocketDeck() {
           <p className="label">How we use this at NoTambourine</p>
           <h2 id="snapshot-title">Is it getting easier to shop here?</h2>
           <p className="takeaway">
-            A repeatable check can become a <strong>client snapshot</strong>. Pick one service area
-            and measure it consistently.
+            A <strong>client snapshot</strong> is a short update. Run the same check on the same
+            pages each time.
           </p>
         </header>
         <div className="split evidence snapshot">
@@ -507,7 +535,7 @@ export default function LocketDeck() {
             <p className="metric">3 → 1</p>
             <h3>Product pages with unnamed buttons</h3>
             <figcaption className="small">
-              Example numbers from last week to this week. Same five pages, same scan.
+              Last week, 3 of 5 pages had unnamed buttons. This week, 1 of the same 5 did.
             </figcaption>
           </figure>
           <dl className="steps">
@@ -547,24 +575,24 @@ export default function LocketDeck() {
             <p>Check both the cart and optional tracking.</p>
           </li>
           <li className="tile">
-            <p className="label">3 · A/B testing</p>
-            <h3>Write the test plan first.</h3>
-            <p>Choose the measure and stopping rule.</p>
-          </li>
-          <li className="tile">
-            <p className="label">4 · Speed</p>
+            <p className="label">3 · Speed</p>
             <h3>Keep the tap on target.</h3>
             <p>Reload on a phone and watch for jumps.</p>
           </li>
           <li className="tile">
-            <p className="label">5 · Accessibility</p>
+            <p className="label">4 · Accessibility</p>
             <h3>Name it. Reach it. Confirm it.</h3>
-            <p>Try the whole task with assistive tech.</p>
+            <p>Try the whole task with a keyboard and screen reader.</p>
           </li>
           <li className="tile">
-            <p className="label">6 · Analytics</p>
-            <h3>Trace one order.</h3>
-            <p>Check the purchase event and reload.</p>
+            <p className="label">5 · Analytics</p>
+            <h3>Count the actual action.</h3>
+            <p>Check a photo selection and a test order.</p>
+          </li>
+          <li className="tile">
+            <p className="label">6 · A/B testing</p>
+            <h3>Compare the two labels.</h3>
+            <p>Use the same measure in each group.</p>
           </li>
         </ol>
       </Slide>
@@ -575,15 +603,17 @@ export default function LocketDeck() {
           <h2 id="quiz-title">You’re on preview duty. Pick a case.</h2>
         </header>
         <ol className="quiz quiz-six">
-          <li>The locket capacity is only on an image. What would you change?</li>
+          <li>
+            I ask ChatGPT to find a two-photo locket. What fact should be in our product copy?
+          </li>
           <li>
             After I decline optional cookies, the demo tracking request still fires. What would you
             check?
           </li>
-          <li>B gets 24 photo starts and A gets 20, out of 100 each. Ship B?</li>
           <li>You aim for Add to bag. A banner moves Buy now under your thumb. What’s the fix?</li>
           <li>Add to bag works with Enter, but the screen reader stays quiet. What’s missing?</li>
-          <li>One order produced two purchase requests. Where would you look?</li>
+          <li>I open the photo chooser and cancel. What should analytics count?</li>
+          <li>B gets 24 photo selections and A gets 20, out of 100 each. Ship B?</li>
         </ol>
       </Slide>
 
@@ -595,18 +625,14 @@ export default function LocketDeck() {
         <ol className="quiz quiz-six">
           <li>
             <strong>Search &amp; AI</strong>
-            <p className="answer">Show the capacity in the product copy.</p>
+            <p className="answer">
+              Put “Holds two photos” in visible copy on the public product page.
+            </p>
           </li>
           <li>
             <strong>Privacy</strong>
             <p className="answer">
-              Capture the request, consent state and initiator. Compare to the agreed setup.
-            </p>
-          </li>
-          <li>
-            <strong>A/B testing</strong>
-            <p className="answer">
-              Follow the stopping rule. The rates alone leave too much uncertainty.
+              In Chrome Network, find what sent the tracking request after you declined cookies.
             </p>
           </li>
           <li>
@@ -619,8 +645,12 @@ export default function LocketDeck() {
           </li>
           <li>
             <strong>Analytics</strong>
+            <p className="answer">The label was shown. Zero photos were selected.</p>
+          </li>
+          <li>
+            <strong>A/B testing</strong>
             <p className="answer">
-              Check the order ID, each sender and whether revisiting resends purchase.
+              Keep the test running as planned. With 100 per group, the lead could change.
             </p>
           </li>
         </ol>
@@ -662,44 +692,44 @@ export default function LocketDeck() {
         <ul className="index tiles" role="list">
           <li className="tile">
             <a href="#16">
-              <span className="label">Slide 16 · Search &amp; AI</span>
-              <h3>Do we need llms.txt?</h3>
-              <p>SEO vs AEO, structured data, AI visits in GA4</p>
+              <span className="label">Search &amp; AI</span>
+              <h3>What does AEO mean?</h3>
+              <p>Links, web search and crawlers</p>
             </a>
           </li>
           <li className="tile">
             <a href="#17">
-              <span className="label">Slide 17 · Privacy</span>
-              <h3>Why do I see a request after declining cookies?</h3>
-              <p>Cookieless pings, fresh windows, adding a pixel</p>
+              <span className="label">Privacy</span>
+              <h3>Why is there a request after I decline?</h3>
+              <p>Requests without cookies and how to retest</p>
             </a>
           </li>
           <li className="tile">
             <a href="#18">
-              <span className="label">Slide 18 · A/B testing</span>
-              <h3>So did B win?</h3>
-              <p>Sample size, peeking, ties, what we never test</p>
+              <span className="label">Speed</span>
+              <h3>Lighthouse says 60. Bad?</h3>
+              <p>What to measure and where to look</p>
             </a>
           </li>
           <li className="tile">
             <a href="#19">
-              <span className="label">Slide 19 · Speed</span>
-              <h3>Lighthouse says 60. Bad?</h3>
-              <p>Google’s three numbers, the 500 ms rule, Safari</p>
+              <span className="label">Accessibility</span>
+              <h3>Can’t we install a widget?</h3>
+              <p>What to check with a keyboard and screen reader</p>
             </a>
           </li>
           <li className="tile">
             <a href="#20">
-              <span className="label">Slide 20 · Accessibility</span>
-              <h3>Can’t we install a widget?</h3>
-              <p>Scans vs real tests, screen readers, live updates</p>
+              <span className="label">Analytics</span>
+              <h3>What counts as a photo selection?</h3>
+              <p>Photo events, receipts and order IDs</p>
             </a>
           </li>
           <li className="tile">
             <a href="#21">
-              <span className="label">Slide 21 · Analytics</span>
-              <h3>Doesn’t GA4 dedupe?</h3>
-              <p>Order IDs, double senders, GA4 vs Shopify</p>
+              <span className="label">A/B testing</span>
+              <h3>So did B win?</h3>
+              <p>The two rates and when to decide</p>
             </a>
           </li>
         </ul>
@@ -718,16 +748,16 @@ export default function LocketDeck() {
         <Questions
           items={[
             {
-              q: 'What’s the real difference between SEO and AEO?',
-              a: 'SEO helps a page be discovered in search. AEO focuses on answers. Both benefit from accessible pages and clear, accurate facts.',
+              q: 'What does AEO mean?',
+              a: 'Answer engine optimization. Here it means making “Holds two photos” easy to find, verify and use in an answer.',
             },
             {
-              q: 'Do we need an llms.txt file?',
-              a: 'Google’s AI search guidance calls for the usual search fundamentals. A separate AI file is unnecessary for Google’s AI search features.',
+              q: 'Can I paste a link into ChatGPT?',
+              a: 'Yes. Ask a question about the product and include its link. ChatGPT can use the page when it can open it. Check the source for the actual fact.',
             },
             {
               q: 'Does structured data (JSON-LD) help?',
-              a: 'It helps search engines read price, stock and reviews. A good extra, never a replacement for visible text. Never put a claim in it that the page doesn’t make.',
+              a: 'It helps search engines read price, stock and reviews. Make sure those details match what shoppers see on the page.',
             },
             {
               q: 'How do we know a visit came from ChatGPT?',
@@ -741,9 +771,9 @@ export default function LocketDeck() {
           ]}
         />
         <Word label="Word to know">
-          Crawlers are bots that read pages. OpenAI’s <code>OAI-SearchBot</code> feeds ChatGPT
-          search and <code>GPTBot</code> collects training data. A store can allow one and block the
-          other.
+          A crawler visits public pages. <code>OAI-SearchBot</code> is for search.{' '}
+          <code>ChatGPT-User</code> may visit a page for a user’s request. <code>GPTBot</code> is
+          for training.
         </Word>
       </Slide>
 
@@ -769,52 +799,20 @@ export default function LocketDeck() {
             },
             {
               q: 'How should a new tracking tool be added?',
-              a: 'Confirm who owns tracking, which purpose the tag serves and when it may load. Use a consent-aware integration and verify its behavior.',
+              a: 'Confirm who owns tracking, which purpose the tag serves and when it may load. Use a setup that honors cookie choices. Test Accept and Decline.',
             },
           ]}
         />
         <Word label="Why it matters">
-          Browser requests show client-side activity. Review app or server-side destinations with
-          the tracking owner for a fuller picture.
-        </Word>
-      </Slide>
-
-      <Slide topic="Backup · A/B testing" className="backup" backup labelledBy="qa-ab">
-        <Remember>Set the rules first.</Remember>
-        <header className="slide-heading">
-          <p className="label">Backup · 3 · A/B testing</p>
-          <h2 id="qa-ab">Questions about A/B tests</h2>
-        </header>
-        <Questions
-          items={[
-            {
-              q: 'So did “Add your photo” win, 24 vs 20?',
-              a: 'With 100 per group, the difference is uncertain. A fixed-horizon test targeting 20% to 24% needs about 1,700 eligible shoppers per group at 5% significance and 80% power.',
-            },
-            {
-              q: 'How long should a test run?',
-              a: 'Set the sample and schedule before launch. Cover normal shopping cycles and account for promotions in the plan.',
-            },
-            {
-              q: 'Can we check the results during the test?',
-              a: 'Check that the experiment is healthy. For a fixed-horizon test, follow the stopping rule even if one version looks ahead early.',
-            },
-            {
-              q: 'What if it’s a tie?',
-              a: 'If the estimate is too imprecise, record an inconclusive result. Decide what to keep using the evidence and the cost of changing.',
-            },
-          ]}
-        />
-        <Word label="Our line">
-          We test clearer labels and layouts. We never test tricks like fake countdowns or fake
-          “only 2 left,” whatever the numbers say.
+          Chrome shows what the browser sends. Ask whoever manages tracking to check what apps and
+          servers send.
         </Word>
       </Slide>
 
       <Slide topic="Backup · Speed" className="backup" backup labelledBy="qa-speed">
         <Remember>Show up. Respond. Stay still.</Remember>
         <header className="slide-heading">
-          <p className="label">Backup · 4 · Speed</p>
+          <p className="label">Backup · 3 · Speed</p>
           <h2 id="qa-speed">Questions about speed</h2>
         </header>
         <Questions
@@ -825,7 +823,7 @@ export default function LocketDeck() {
             },
             {
               q: 'Doesn’t Google ignore shifts after a tap?',
-              a: 'Shifts shortly after qualifying input can be excluded. Watch for late content that moves the target before the shopper acts.',
+              a: 'Some movement right after a tap may be expected, such as a menu opening. Watch for a banner that moves the button before the tap.',
             },
             {
               q: 'How do we check this on an iPhone?',
@@ -852,7 +850,7 @@ export default function LocketDeck() {
       <Slide topic="Backup · Accessibility" className="backup" backup labelledBy="qa-a11y">
         <Remember>Name it. Reach it. Confirm it.</Remember>
         <header className="slide-heading">
-          <p className="label">Backup · 5 · Accessibility</p>
+          <p className="label">Backup · 4 · Accessibility</p>
           <h2 id="qa-a11y">Questions about accessibility</h2>
         </header>
         <Questions
@@ -886,15 +884,15 @@ export default function LocketDeck() {
           ]}
         />
         <Word label="Why it matters">
-          WCAG 2.2 AA is the target. Record the actual task outcome alongside any automated
-          findings.
+          Check the accessibility standard agreed for the project. Also record where the shopper can
+          finish or gets stuck.
         </Word>
       </Slide>
 
       <Slide topic="Backup · Analytics" className="backup" backup labelledBy="qa-analytics">
         <Remember>One order, one purchase event.</Remember>
         <header className="slide-heading">
-          <p className="label">Backup · 6 · Analytics</p>
+          <p className="label">Backup · 5 · Analytics</p>
           <h2 id="qa-analytics">Questions about analytics</h2>
         </header>
         <Questions
@@ -904,22 +902,54 @@ export default function LocketDeck() {
               a: 'For web purchases, Google uses matching transaction IDs to deduplicate. IDs should be stable per order, unique across orders and nonempty. Inspect every sender.',
             },
             {
-              q: 'Why don’t GA4 sales match Shopify?',
-              a: 'Compare matching dates, time zones, order definitions and currency. Shopify records orders. GA4 measures observable events. Duplication is one possible cause of a gap.',
+              q: 'Why are the order counts different?',
+              a: 'Compare the same dates, time zone and types of orders. Shopify records the orders. GA4 counts the purchase events it receives.',
             },
             {
-              q: 'What usually causes a double count?',
-              a: 'Two senders, like a Shopify app and a tag manager both sending purchase. Or the thank-you page sending it again on reload.',
+              q: 'What exactly is a photo selection?',
+              a: 'Count the first photo the store accepts. Opening or closing the chooser without a photo counts as zero.',
             },
             {
               q: 'What do I check after a test order?',
-              a: 'In GA4 DebugView: one purchase, the same order ID, and the right value and currency. Do the same after any tracking change.',
+              a: 'In GA4 DebugView, look for one purchase with the correct order ID, value and currency. Refresh the receipt and check for an extra send.',
             },
           ]}
         />
         <Word label="Trap">
           Never send <code>transaction_id=""</code>. GA4 treats every purchase with an empty ID as
           the same one, so real orders disappear.
+        </Word>
+      </Slide>
+
+      <Slide topic="Backup · A/B testing" className="backup" backup labelledBy="qa-ab">
+        <Remember>Set the rules first.</Remember>
+        <header className="slide-heading">
+          <p className="label">Backup · 6 · A/B testing</p>
+          <h2 id="qa-ab">Questions about A/B tests</h2>
+        </header>
+        <Questions
+          items={[
+            {
+              q: 'So did “Add your photo” win, 24 vs 20?',
+              a: 'With 100 per group, the difference is uncertain. A fixed-horizon test targeting 20% to 24% needs about 1,700 eligible shoppers per group at 5% significance and 80% power.',
+            },
+            {
+              q: 'How do we count the rate?',
+              a: 'For each label, divide the number who choose a first valid photo by the number shown that label. Use unique measured shoppers in both counts.',
+            },
+            {
+              q: 'Can we check the results during the test?',
+              a: 'Check that the experiment is healthy. For a fixed-horizon test, follow the stopping rule even if one version looks ahead early.',
+            },
+            {
+              q: 'What if it’s a tie?',
+              a: 'Sometimes the test doesn’t give a clear answer. Record that and decide if another test is worth the time.',
+            },
+          ]}
+        />
+        <Word label="Our line">
+          We test clearer labels and layouts. We never test tricks like fake countdowns or fake
+          “only 2 left,” whatever the numbers say.
         </Word>
       </Slide>
 
@@ -955,16 +985,8 @@ export default function LocketDeck() {
               <td>DevTools Network tab</td>
             </tr>
             <tr>
-              <th scope="row">A/B testing</th>
-              <td>
-                Before the test, write the change, the one number that decides, and when you’ll
-                stop.
-              </td>
-              <td>The ticket</td>
-            </tr>
-            <tr>
               <th scope="row">Speed</th>
-              <td>Cold-load on a phone and check whether Add to bag moves.</td>
+              <td>Open the page on a phone and watch whether Add to bag moves as it loads.</td>
               <td>Phone, PageSpeed Insights</td>
             </tr>
             <tr>
@@ -977,10 +999,17 @@ export default function LocketDeck() {
             <tr>
               <th scope="row">Analytics</th>
               <td>
-                Place an approved test order. Inspect the event fields and check for a second send
-                after a revisit.
+                Cancel once, choose a photo, then place an approved test order. Inspect what each
+                action sends.
               </td>
               <td>GA4 DebugView</td>
+            </tr>
+            <tr>
+              <th scope="row">A/B testing</th>
+              <td>
+                Define who sees each label, what counts as a photo selection and when the test ends.
+              </td>
+              <td>The ticket</td>
             </tr>
           </tbody>
         </table>
