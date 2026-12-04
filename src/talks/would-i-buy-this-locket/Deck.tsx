@@ -148,8 +148,8 @@ export default function LocketDeck() {
             <p className="label">NoTambourine · Learn Friday · 4 December 2026</p>
             <h1 id="title">Would I buy this locket?</h1>
             <p>
-              I aim for <strong>Add to bag</strong>. A shipping banner pops in just before I tap.
-              What did I actually press?
+              I find the right locket. One simple tap on <strong>Add to bag</strong> should add it
+              to my bag. What could possibly go wrong?
             </p>
             <p className="small">One locket, six checks · 10 minutes</p>
           </div>
