@@ -42,6 +42,11 @@ public/talks/<slug>/     files served as-is: PDFs and standalone demo pages
   restyle the toolbar through the `--deck-*` variables in `src/shared/deck/deck.css`.
 - **Slides are 1280 x 720** and scale to fit the window. Number and toolbar label come from
   `<Slide topic="...">`. Printing gives one slide per page on a named `deck` page.
+- **Toolbar:** Previous, Next and the slide count always show, in a light style. All talks, Notes
+  and Full screen show only on the first slide, the last talk slide and the very last slide.
+  Elsewhere they appear when the toolbar is hovered or focused, so they stay reachable by keyboard.
+- **Backup slides:** mark slides kept for questions with `<Slide backup>`. End stops before them,
+  the toolbar drops the "of N" count there, and a link such as `#16` jumps to that slide.
 - **Assets:** import images and videos from the talk's `assets/` folder. Only use
   `public/talks/<slug>/` for files that must keep their exact name, like PDFs or demo pages linked
   by URL. Link to them with `useTalkPaths().file('deck.pdf')`, never a hardcoded path.

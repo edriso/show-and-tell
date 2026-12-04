@@ -54,21 +54,49 @@
 .deck-controls {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
 }
 
-.deck-toolbar button {
-  padding: 5px 12px;
-  border: 1px solid var(--deck-button-border);
+.deck-end {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 6px;
+}
+
+/* Light by default: plain text that brightens when the toolbar is in use. */
+.deck-toolbar button,
+.deck-link {
+  padding: 5px 10px;
+  border: 1px solid transparent;
   border-radius: 6px;
-  background: var(--deck-button-bg);
+  background: none;
   color: inherit;
   font: inherit;
+  text-decoration: none;
+  opacity: 0.6;
   cursor: pointer;
+  transition:
+    opacity 0.15s,
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.deck-toolbar:hover :is(button, .deck-link),
+.deck-toolbar:focus-within :is(button, .deck-link) {
+  opacity: 0.85;
+}
+
+.deck-toolbar :is(button, .deck-link):is(:hover, :focus-visible) {
+  opacity: 1;
+  border-color: var(--deck-button-border);
+  background: var(--deck-button-bg);
 }
 
 .deck-toolbar button:disabled {
-  opacity: 0.45;
+  opacity: 0.25 !important;
+  border-color: transparent !important;
+  background: none !important;
   cursor: default;
 }
 
@@ -76,20 +104,35 @@
   width: min(280px, 37vw);
   text-align: center;
   font-variant-numeric: tabular-nums;
+  opacity: 0.75;
 }
 
 .deck-link {
-  color: inherit;
-  text-underline-offset: 0.2em;
+  justify-self: start;
 }
 
-.deck-link:last-child {
-  justify-self: end;
+/* Away from the first and last slides, site links stay hidden until the toolbar is used. */
+.deck-toolbar[data-extras='quiet'] .deck-extra {
+  opacity: 0;
+}
+
+.deck-toolbar[data-extras='quiet']:is(:hover, :focus-within) .deck-extra {
+  opacity: 0.85;
+}
+
+.deck-toolbar[data-extras] .deck-extra:is(:hover, :focus-visible) {
+  opacity: 1;
 }
 
 .deck-toolbar :focus-visible {
-  outline: 3px solid #6fa8ff;
+  outline: 2px solid #6fa8ff;
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-toolbar :is(button, .deck-link) {
+    transition: none;
+  }
 }
 
 @page deck {

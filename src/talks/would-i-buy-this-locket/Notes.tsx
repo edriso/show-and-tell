@@ -56,8 +56,8 @@ export default function LocketNotes() {
           <Link to={paths.deck} data-local>
             the HTML deck
           </Link>{' '}
-          in Chrome. Use the arrows to move and <kbd>F</kbd> for full screen. Share tab audio for
-          slide 7. The{' '}
+          in Chrome. Use the arrows to move and <kbd>F</kbd> for full screen. Play the tap clip on
+          slide 6. Share tab audio for the screen reader on slide 7. The{' '}
           <a href={paths.file('deck.pdf')} data-local>
             deck PDF
           </a>{' '}
@@ -69,78 +69,81 @@ export default function LocketNotes() {
         <li>
           <time>0:00</time>
           <div>
-            <strong>1 to 2 · The trip</strong>“I tap Add to bag just as a banner appears. What ends
-            up in my bag?” Take a guess. “We’ll come back to that. First, how do I even find the
-            right locket?”
+            <strong>1 to 2 · The setup</strong>“I’m buying a locket for two photos. I aim for Add to
+            bag, and a shipping banner pops in. What did I actually press?” Pause for a guess.
+            “We’ll come back to it. First, I have to find a locket that fits.”
           </div>
         </li>
         <li>
           <time>0:45</time>
           <div>
-            <strong>3 · Search and AI</strong>“Made for memories sounds nice. I still need to know
-            if both photos fit.” Point to the visible answer. Search and AI tools can use clear
-            facts, and shoppers can verify them.
+            <strong>3 · Search and AI</strong>“‘Made for memories.’ Lovely. How many photos?” Point
+            to “Holds two photos.” Give the team one check they can do today. Can you find the fact
+            a shopper would search for in the visible product copy?
           </div>
         </li>
         <li>
           <time>1:35</time>
           <div>
-            <strong>4 · Privacy</strong>“Same Add to bag action, two choices.” Read the request
-            names aloud. Both runs show the cart request. The optional pixel appears only after
-            Accept in this demo. If someone asks about Google pings, use slide 17.
+            <strong>4 · Privacy</strong>“I decline optional tracking cookies. Can I still add the
+            locket to my bag?” Point at the two Network captures. “Here’s the cart request in both.
+            The extra tracking request only shows up after Accept in this demo.” Save the Google
+            ping nuance for slide 17.
           </div>
         </li>
         <li>
           <time>2:40</time>
           <div>
-            <strong>5 · A/B testing</strong>“Would you ship B on this evidence?” Explain the
-            difference between the four extra photo starts and what we can conclude. Name the order
-            guardrail.
+            <strong>5 · A/B testing</strong>“B gets four more people started. Who’s shipping B on
+            Friday?” Pause. “With 100 per group, I’d stick to the plan. And if more people start but
+            fewer buy, I want to know.”
           </div>
         </li>
         <li>
           <time>3:35</time>
           <div>
-            <strong>6 · Speed</strong>Play the silent clip. “The same tap adds gift wrap on the left
-            and the locket on the right. We kept the button in place by giving the banner room.”
-            Connect the demo to loading, responsiveness and stability.
+            <strong>6 · Speed</strong>“Back to that tap. Watch the blue dot on the left.” Play the
+            clip and let the order message land. “Well, at least shipping was free.” Then point
+            right. “We gave the banner a space. The shopper got the action they aimed for.”
           </div>
         </li>
         <li>
           <time>4:40</time>
           <div>
-            <strong>7 to 8 · Accessibility</strong>Play the 14-second Orca clip with audio. Point
-            out the button name and what Orca hears after the next Tab. Then ask, “Can we make it
-            through photo upload, the cart and checkout with the same setup?”
+            <strong>7 to 8 · Accessibility</strong>“Listen for what each button is called.” Play
+            Orca with audio, then ask what they heard after each add. “Now do the whole job. Choose
+            the options, upload a photo, check the bag, finish test checkout.”
           </div>
         </li>
         <li>
           <time>6:05</time>
           <div>
-            <strong>9 · Analytics</strong>Point to the event, test order ID, value and currency. “If
-            I reopen the receipt, how many new purchase events should go out?” Pause for “zero.”
+            <strong>9 · Analytics</strong>“I bought one locket. I’m reopening the receipt to check
+            the order number. How many new purchase events should go out?” Wait for “zero,” then
+            point to the ID, value and currency.
           </div>
         </li>
         <li>
           <time>7:05</time>
           <div>
-            <strong>10 to 11 · Take it back to work</strong>Same five pages, same scan. Report the
-            change and its scope. Ask everyone to pick one check for their next preview.
+            <strong>10 to 11 · Take it back to work</strong>“Same five pages, same scan. Three
+            flagged pages became one.” Say what was measured, then ask everyone to pick one of the
+            six checks for their next preview.
           </div>
         </li>
         <li>
           <time>8:10</time>
           <div>
-            <strong>12 to 13 · Quick quiz</strong>Have people pick one scenario and answer in chat.
-            After a minute, show the six answers.
+            <strong>12 to 13 · Quick quiz</strong>“Pick one case. Drop the number and the first
+            thing you’d check in chat.” After a minute, show the answers and read back one response.
           </div>
         </li>
         <li>
           <time>9:35</time>
           <div>
-            <strong>14 · Close</strong>“Pick one action on your next storefront preview. Capture
-            what happened and what you expected. If it failed, another person should be able to
-            reproduce it.”
+            <strong>14 · Close</strong>“Two photos fit. My cookie choice stuck. I bought it when I
+            meant to. Next preview, pick one check. If it fails, send enough detail that I can see
+            it too.”
           </div>
         </li>
       </ol>
@@ -154,8 +157,8 @@ export default function LocketNotes() {
         </p>
         <p className="rule">
           <strong>Example bug report.</strong> On the mobile demo product page, a late banner moved
-          Add to bag while I tapped. Gift wrap went in. I expected the Heart Locket. The recording
-          shows the banner and the two button positions.
+          Add to bag while I tapped. Buy now moved under the tap and a $129 demo order appeared. I
+          expected the locket in my bag. The recording shows the banner and both button positions.
         </p>
         <nav id="guide" aria-label="Six checks">
           <ul className="toc">
@@ -212,7 +215,7 @@ export default function LocketNotes() {
             </a>{' '}
             and{' '}
             <a href={shiftVideo} data-local>
-              six-second recording
+              tap recording
             </a>
             . For loading cost, see the{' '}
             <a href={paths.file('demos/popup.html')} data-local>
@@ -287,9 +290,9 @@ export default function LocketNotes() {
       <section className="check" id="g-privacy" aria-labelledby="g-privacy-title">
         <h2 id="g-privacy-title">2 · Privacy</h2>
         <p className="rule">
-          <strong>Why it matters.</strong> Shoppers trust the store to honor the choice it offered.
-          They still need the cart to work. A banner shows the choice, and a request trace shows
-          what the browser did.
+          <strong>Why it matters.</strong> When someone declines optional cookies used for analytics
+          or ads, their choice should carry through to tracking. The cart still needs to work. Check
+          both outcomes.
         </p>
         <h3 id="network-lab">Try it in the Network tab</h3>
         <ol>
@@ -302,13 +305,14 @@ export default function LocketNotes() {
             recording before the choice when testing a store.
           </li>
           <li>
-            Choose <strong>Decline</strong> and click <strong>Add Heart Locket to bag</strong>. Find{' '}
-            <code>cart.gif</code>. The local optional pixel stays silent.
+            Choose <strong>Decline optional cookies</strong> and click{' '}
+            <strong>Add Heart Locket to bag</strong>. Find <code>cart.gif</code>. The local optional
+            pixel stays silent.
           </li>
           <li>
-            Clear the log, choose <strong>Accept</strong> and perform the same action. Compare the
-            two request lists. On a store, use isolated profiles or close all private windows before
-            the second run. Use Preserve log if the action navigates.
+            Clear the log, choose <strong>Accept optional cookies</strong> and perform the same
+            action. Compare the two request lists. On a store, use isolated profiles or close all
+            private windows before the second run. Use Preserve log if the action navigates.
           </li>
           <li>
             On a store, compare each configured tag against the expected behavior for that region
@@ -322,7 +326,8 @@ export default function LocketNotes() {
             alt="Chrome Network panel shows a cart request and an optional pixel after the demo accepts consent."
           />
           <figcaption>
-            The local demo sends harmless image requests to make both kinds visible.
+            The local lab uses image requests to show the cart and the optional tracking actions. It
+            sends no cookies.
           </figcaption>
         </figure>
         <p>
@@ -418,7 +423,8 @@ export default function LocketNotes() {
         <h2 id="g-speed-title">4 · Speed and stability</h2>
         <p className="rule">
           <strong>Why it matters.</strong> Slow content delays the decision. A slow interaction can
-          prompt a repeat tap. An unexpected shift can make a correct tap add the wrong thing.
+          prompt a repeat tap. An unexpected shift can turn an Add to bag tap into a simulated $129
+          purchase, as the demo shows.
         </p>
         <table>
           <thead>
@@ -449,12 +455,13 @@ export default function LocketNotes() {
         <h3>Reproduce the tap</h3>
         <ol>
           <li>
-            Try{' '}
+            Run{' '}
             <a href={paths.file('demos/shift.html')} data-local>
-              the two demo pages
+              the two-panel tap demo
             </a>
-            . On a store, cold-load the product page on a phone and try to tap the button as late
-            content arrives.
+            . Both markers aim for Add to bag. In one panel the shipping banner pushes Buy now into
+            the tap. On a test storefront, reload the product page on a phone and watch the position
+            of the cart button as late content arrives.
           </li>
           <li>
             Use the Performance panel to find what moved. Reserve space for late banners and give

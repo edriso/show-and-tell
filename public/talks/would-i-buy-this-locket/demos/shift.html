@@ -1,62 +1,160 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Layout shift demo</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The $129 tap · Layout shift demo</title>
 <style>
+  :root { color-scheme: light; color: #272d1d; background: #f7f8ef; font: 17px/1.35 Ubuntu, system-ui, sans-serif; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Ubuntu", sans-serif; background: #fff; color: #1c1c1c; width: 420px; height: 760px; overflow: hidden; position: relative; }
-  .label { margin: 0; padding: 12px 18px; font-size: 18px; font-weight: 700; background: #efeae2; }
-  .label.a { color: #b3261e; } .label.b { color: #0f7a4a; }
-  header { display: flex; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid #eee; font-weight: 700; }
-  .slot.reserve { min-height: 64px; background: #f6f2ec; }
-  .promo { height: 64px; background: linear-gradient(90deg, #1d2a5a, #3446c9); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; }
-  main { padding: 14px 18px; }
-  .img { height: 210px; overflow: hidden; border-radius: 12px; background: linear-gradient(160deg, #f5ece0, #ede1cf); display: flex; align-items: center; justify-content: center; }
-  h1 { font-size: 22px; margin: 12px 0 4px; } .p { font-size: 20px; font-weight: 700; margin: 0 0 12px; }
-  .btn { display: block; width: 100%; height: 52px; border-radius: 26px; font-size: 17px; font-weight: 700; font-family: inherit; margin-bottom: 12px; border: 0; cursor: pointer; }
-  .wrap { background: #fff; border: 2px solid #1c1c1c; color: #1c1c1c; }
-  .add { background: #1c1c1c; color: #fff; }
-  .finger { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: rgba(52,70,201,.35); border: 3px solid #3446c9; pointer-events: none; transform: translate(-50%, -50%); left: 340px; top: 740px; transition: left .9s ease, top .9s ease; z-index: 5; }
-  .finger.tap { animation: tap .35s ease; } @keyframes tap { 50% { transform: translate(-50%, -50%) scale(.6); } }
-  .toast { position: absolute; left: 18px; right: 18px; bottom: 74px; padding: 12px 14px; border-radius: 10px; font-weight: 700; font-size: 16px; opacity: 0; transition: opacity .2s; z-index: 6; }
-  .toast.show { opacity: 1; } .toast.bad { background: #fbeceb; color: #7d1a14; } .toast.good { background: #e6f4ec; color: #0b5735; }
-  .meter { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: #1d2030; color: #eef0f8; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 15px; }
-  .meter b { font-family: "Ubuntu Mono", monospace; font-size: 24px; } .meter b.bad { color: #ff9b8f; } .meter b.good { color: #8fe3b4; }
-</style></head><body>
-<p class="label" id="label"></p>
-<header><span>Acme Jewelry</span><span>Bag (0)</span></header>
-<div class="slot" id="slot"></div>
+  body { margin: 0; }
+  main { max-width: 1050px; margin: auto; padding: 20px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: 2rem; }
+  a { color: #4c5d22; }
+  .intro { margin: 5px 0 14px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 16px; margin: 12px 0; }
+  .stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .example { border: 1px solid #d4dcc3; border-radius: 12px; overflow: hidden; background: #fffffa; }
+  .example h2 { padding: 9px 14px; background: #e7ecd6; color: #38481b; font-size: 1.12rem; }
+  .example.unstable h2 { background: #f8e7da; color: #7b3420; }
+  .store { position: relative; padding: 0 14px 14px; }
+  .banner-slot.reserved { min-height: 46px; }
+  .promo { display: grid; align-content: center; height: 46px; text-align: center; color: #f4f6e9; background: #394725; font-size: .9rem; font-weight: 700; }
+  .promo[hidden] { display: none; }
+  .product { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
+  .product p { font-size: 1.1rem; font-weight: 700; }
+  .product small { color: #4d5542; }
+  .locket { display: block; width: 74px; height: 57px; flex: none; border-radius: 8px; overflow: hidden; position: relative; }
+  .locket img { position: absolute; width: 112px; top: -14px; left: -19px; }
+  .actions { display: grid; gap: 8px; }
+  button { font: inherit; font-weight: 700; cursor: pointer; }
+  .actions button, #play { min-height: 38px; padding: 6px 12px; border: 1px solid #4c5d22; border-radius: 7px; color: #354218; background: #fffffa; }
+  .actions .add, #play { color: #fff; background: #4c5d22; }
+  button:focus-visible { outline: 3px solid #2468ac; outline-offset: 3px; }
+  #play[aria-disabled="true"] { cursor: wait; opacity: .7; }
+  .result { display: block; min-height: 48px; margin-top: 9px; padding: 7px 9px; border-radius: 7px; background: #eef1e3; color: #354218; font-size: .89rem; font-weight: 700; }
+  .result.order { background: #f8e7da; color: #7b3420; }
+  .marker { position: absolute; z-index: 1; width: 24px; height: 24px; border: 3px solid #1563a7; background: #d6eeffbb; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+  .marker.hit { border-color: #fff; background: #1563a7; box-shadow: 0 0 0 3px #1563a7; }
+  .foot { margin-top: 10px; font-size: .88rem; color: #4d5542; }
+  .capture main { max-width: none; padding: 12px; }
+  .capture .intro, .capture h1, .capture .tools, .capture .foot { display: none; }
+  @media (max-width: 540px) { .stage { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
 <main>
-  <div class="img"><svg width="120" height="105" viewBox="0 0 120 105" aria-hidden="true"><path d="M60 100 C20 70 4 52 4 30 C4 14 16 4 31 4 C44 4 54 12 60 22 C66 12 76 4 89 4 C104 4 116 14 116 30 C116 52 100 70 60 100Z" fill="#d9ab52" stroke="#97681c" stroke-width="2.5"/></svg></div>
-  <h1>Heart Locket</h1><p class="p">$129</p>
-  <button class="btn wrap" id="wrap">Add gift wrap, +$12</button>
-  <button class="btn add" id="add">Add to bag</button>
+  <h1>The $129 tap</h1>
+  <p class="intro">Both shoppers aim at Add to bag. A shipping banner arrives just before they tap.</p>
+  <div class="tools">
+    <button type="button" id="play">Run the tap demo</button>
+    <a href="../notes/#g-speed">Back to the speed check</a>
+  </div>
+  <div class="stage">
+    <section class="example unstable" aria-labelledby="unstable-title">
+      <h2 id="unstable-title">Banner pushes the buttons</h2>
+      <div class="store">
+        <div class="banner-slot"><div class="promo" hidden>Free shipping over $100</div></div>
+        <div class="product">
+          <span class="locket"><img src="../img/good-card.png" alt=""></span>
+          <div><p>Heart Locket · $129</p><small>Holds two photos</small></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="buy">Buy now in 1 click</button>
+          <button type="button" class="add">Add to bag</button>
+        </div>
+        <output class="result" aria-live="polite">Aim at Add to bag</output>
+        <span class="marker" aria-hidden="true" hidden></span>
+      </div>
+    </section>
+    <section class="example" aria-labelledby="stable-title">
+      <h2 id="stable-title">Space reserved for the banner</h2>
+      <div class="store">
+        <div class="banner-slot reserved"><div class="promo" hidden>Free shipping over $100</div></div>
+        <div class="product">
+          <span class="locket"><img src="../img/good-card.png" alt=""></span>
+          <div><p>Heart Locket · $129</p><small>Holds two photos</small></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="buy">Buy now in 1 click</button>
+          <button type="button" class="add">Add to bag</button>
+        </div>
+        <output class="result" aria-live="polite">Aim at Add to bag</output>
+        <span class="marker" aria-hidden="true" hidden></span>
+      </div>
+    </section>
+  </div>
+  <p class="foot">Practice storefront. All actions are simulated.</p>
 </main>
-<div class="finger" id="finger"></div>
-<div class="toast" id="toast"></div>
-<div class="meter"><span>Layout shift score (CLS), measured live</span><b id="cls">0.00</b></div>
 <script>
-  const reserve = new URLSearchParams(location.search).get('reserve') === '1';
-  const label = document.getElementById('label');
-  label.textContent = reserve ? 'Space kept for the photo and banner' : 'Photo and banner load late';
-  if (!reserve) document.querySelector('.img').style.height = '0px';
-  label.className = 'label ' + (reserve ? 'b' : 'a');
-  if (reserve) document.getElementById('slot').classList.add('reserve');
-  let cls = 0;
-  new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) cls += e.value;
-    const el = document.getElementById('cls'); el.textContent = cls.toFixed(2); el.className = cls > 0.1 ? 'bad' : 'good'; }).observe({ type: 'layout-shift', buffered: true });
-  const toast = (t, ok) => { const el = document.getElementById('toast'); el.textContent = t; el.className = 'toast show ' + (ok ? 'good' : 'bad'); };
-  document.getElementById('wrap').onclick = () => toast('Oops: gift wrap added, +$12. Not what they tapped for.', false);
-  document.getElementById('add').onclick = () => toast('Added to bag. Exactly what they meant.', true);
-  window.run = () => {
-    const finger = document.getElementById('finger');
-    let x, y;
-    setTimeout(() => { document.querySelector('.img').style.height = '210px'; }, 300);
-    setTimeout(() => {
-      const r = document.getElementById('add').getBoundingClientRect();
-      x = r.left + r.width / 2; y = r.top + r.height / 2;
-      finger.style.left = x + 'px'; finger.style.top = y + 'px';
-    }, 600);
-    setTimeout(() => { document.getElementById('slot').innerHTML = '<div class="promo">Free shipping over $100</div>'; }, 1350);
-    setTimeout(() => { finger.classList.add('tap'); document.elementFromPoint(x, y)?.closest('button')?.click(); }, 1550);
-  };
-  if (new URLSearchParams(location.search).has('play')) setTimeout(window.run, 1200);
-</script></body></html>
+  const play = document.querySelector('#play');
+  const stores = [...document.querySelectorAll('.store')];
+  const targetPoints = new Map();
+  const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+
+  for (const store of stores) {
+    const result = store.querySelector('.result');
+    store.querySelector('.buy').addEventListener('click', () => {
+      result.textContent = 'Oops. Demo order placed · $129';
+      result.classList.add('order');
+    });
+    store.querySelector('.add').addEventListener('click', () => {
+      result.textContent = 'Locket in the bag · Check out when ready';
+      result.classList.remove('order');
+    });
+  }
+
+  function aim() {
+    for (const store of stores) {
+      store.querySelector('.promo').hidden = true;
+      const result = store.querySelector('.result');
+      result.classList.remove('order');
+      result.textContent = 'Aim at Add to bag';
+      const add = store.querySelector('.add').getBoundingClientRect();
+      const bounds = store.getBoundingClientRect();
+      const point = { left: add.width * 0.18 + add.left - bounds.left, top: add.height / 2 + add.top - bounds.top };
+      targetPoints.set(store, point);
+      const marker = store.querySelector('.marker');
+      marker.classList.remove('hit');
+      marker.style.left = `${point.left}px`;
+      marker.style.top = `${point.top}px`;
+      marker.hidden = false;
+    }
+  }
+
+  function showBanners() {
+    for (const store of stores) store.querySelector('.promo').hidden = false;
+  }
+
+  function tap() {
+    for (const store of stores) {
+      store.querySelector('.marker').classList.add('hit');
+      const { left, top } = targetPoints.get(store);
+      const bounds = store.getBoundingClientRect();
+      const x = bounds.left + left;
+      const y = bounds.top + top;
+      const target = [...store.querySelectorAll('.actions button')].find(button => {
+        const rect = button.getBoundingClientRect();
+        return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+      });
+      target?.click();
+    }
+  }
+
+  play.addEventListener('click', async () => {
+    if (play.getAttribute('aria-disabled') === 'true') return;
+    play.setAttribute('aria-disabled', 'true');
+    aim();
+    await wait(1100);
+    showBanners();
+    await wait(450);
+    tap();
+    play.textContent = 'Replay the tap';
+    play.removeAttribute('aria-disabled');
+  });
+
+  if (new URLSearchParams(location.search).has('capture')) document.body.classList.add('capture');
+</script>
+</body>
+</html>

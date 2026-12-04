@@ -39,6 +39,9 @@ export function Deck({ children, className, notesHref, width = 1280, height = 72
   const [current, setCurrent] = useState(() => Math.min(slideFromHash(), last))
   const [scale, setScale] = useState(1)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  // Site links and full screen show on the opening and closing slides only, so the talk itself
+  // stays uncluttered. Elsewhere they appear when the toolbar is hovered or focused.
+  const showExtras = current === 0 || current === talkLast || current === last
   const slidesRef = useRef<HTMLDivElement>(null)
   const toolbarRef = useRef<HTMLElement>(null)
   const previousRef = useRef<HTMLButtonElement>(null)
@@ -138,8 +141,13 @@ export function Deck({ children, className, notesHref, width = 1280, height = 72
           </div>
         ))}
       </div>
-      <nav className="deck-toolbar" aria-label="Slide controls" ref={toolbarRef}>
-        <Link className="deck-link" to="/">
+      <nav
+        className="deck-toolbar"
+        aria-label="Slide controls"
+        ref={toolbarRef}
+        data-extras={showExtras ? 'shown' : 'quiet'}
+      >
+        <Link className="deck-link deck-extra" to="/">
           All talks
         </Link>
         <div className="deck-controls">
@@ -165,19 +173,24 @@ export function Deck({ children, className, notesHref, width = 1280, height = 72
           >
             Next
           </button>
+        </div>
+        <div className="deck-end">
           {document.fullscreenEnabled && (
-            <button type="button" onClick={toggleFullscreen} aria-keyshortcuts="F">
+            <button
+              type="button"
+              className="deck-extra"
+              onClick={toggleFullscreen}
+              aria-keyshortcuts="F"
+            >
               {isFullscreen ? 'Exit full screen' : 'Full screen'}
             </button>
           )}
+          {notesHref && (
+            <Link className="deck-link deck-extra" to={notesHref}>
+              Notes
+            </Link>
+          )}
         </div>
-        {notesHref ? (
-          <Link className="deck-link" to={notesHref}>
-            Notes
-          </Link>
-        ) : (
-          <span />
-        )}
       </nav>
     </div>
   )

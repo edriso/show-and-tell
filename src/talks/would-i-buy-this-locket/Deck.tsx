@@ -1,10 +1,11 @@
 import '@fontsource/ubuntu/latin-400.css'
 import '@fontsource/ubuntu/latin-700.css'
-import type { ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Deck, Slide } from '../../shared/deck'
 import { useTalkPaths } from '../../shared/paths'
 import brailleDisplay from './assets/img/braille-display.jpg'
+import demoShiftStart from './assets/img/demo-shift-start.png'
 import demoShift from './assets/img/demo-shift.png'
 import goodCard from './assets/img/good-card.png'
 import goodFocus from './assets/img/good-focus.png'
@@ -70,6 +71,71 @@ function Word({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
+/** The speed clip has no controls, so one button plays, pauses and replays it. */
+function TapClip({ demoHref }: { demoHref: string }) {
+  const clip = useRef<HTMLVideoElement>(null)
+  const demo = useRef<HTMLAnchorElement>(null)
+  const [label, setLabel] = useState('Play the tap')
+  const [canPlay, setCanPlay] = useState(true)
+
+  const toggle = async () => {
+    const video = clip.current
+    if (!video) return
+    if (!video.paused) {
+      video.pause()
+      return
+    }
+    try {
+      await video.play()
+    } catch {
+      demo.current?.focus()
+      setCanPlay(false)
+    }
+  }
+
+  return (
+    <figure>
+      <div className="media-box">
+        <video
+          className="screen-only"
+          id="tap-clip"
+          ref={clip}
+          src={shiftVideo}
+          poster={demoShiftStart}
+          muted
+          playsInline
+          preload="metadata"
+          aria-label="Simulated tap: a late banner puts Buy now in 1 click under the first tap. Reserving space keeps the second tap on Add to bag."
+          onPlay={() => setLabel('Pause the tap')}
+          onPause={() => setLabel('Play the tap')}
+          onEnded={() => setLabel('Replay the tap')}
+        />
+        <img
+          className="print-only"
+          src={demoShift}
+          alt="Left: the late shipping banner puts Buy now in 1 click under the intended tap and places a $129 demo order. Right: reserved space keeps Add to bag under the tap."
+        />
+      </div>
+      <figcaption className="small caption">
+        {canPlay && (
+          <button
+            className="screen-only tap-play"
+            type="button"
+            aria-controls="tap-clip"
+            onClick={toggle}
+          >
+            {label}
+          </button>
+        )}{' '}
+        Simulated orders.{' '}
+        <a className="screen-only" href={demoHref} ref={demo}>
+          Try it live
+        </a>
+      </figcaption>
+    </figure>
+  )
+}
+
 export default function LocketDeck() {
   const paths = useTalkPaths()
 
@@ -83,10 +149,10 @@ export default function LocketDeck() {
             <p className="label">NoTambourine · Learn Friday · 4 December 2026</p>
             <h1 id="title">Would I buy this locket?</h1>
             <p>
-              I tap <strong>Add to bag</strong> just as a banner appears. What ends up in my bag?
+              I aim for <strong>Add to bag</strong>. A shipping banner pops in just before I tap.
+              What did I actually press?
             </p>
-            <p>Six checks to catch problems early and show clients what improved.</p>
-            <p className="small">10 minutes · six storefront checks</p>
+            <p className="small">One locket, six checks · 10 minutes</p>
           </div>
           <img
             src={goodFocus}
@@ -97,10 +163,9 @@ export default function LocketDeck() {
 
       <Slide topic="Six checks" labelledBy="map-title">
         <header className="slide-heading">
-          <h2 id="map-title">Six checks, and why they matter</h2>
+          <h2 id="map-title">Six things that can go wrong with one locket</h2>
           <p className="takeaway">
-            <strong>Follow one purchase.</strong> At each step, ask what could go wrong and what
-            evidence would catch it.
+            From finding the locket to counting the order. Here’s what each check protects.
           </p>
         </header>
         <ol className="map tiles" role="list">
@@ -111,8 +176,8 @@ export default function LocketDeck() {
           </li>
           <li className="tile">
             <p className="label">2 · Privacy</p>
-            <h3>I said no. Did the store listen?</h3>
-            <p>Respecting a choice protects shopper trust and keeps shopping available.</p>
+            <h3>What happens when I decline cookies?</h3>
+            <p>The cart still needs to work, and optional tracking must follow my choice.</p>
           </li>
           <li className="tile">
             <p className="label">3 · A/B testing</p>
@@ -122,7 +187,7 @@ export default function LocketDeck() {
           <li className="tile">
             <p className="label">4 · Speed</p>
             <h3>Will the button stay where I tap?</h3>
-            <p>If the page jumps while I tap, I put the wrong thing in my bag.</p>
+            <p>A jump can turn a tap on Add to bag into a different action.</p>
           </li>
           <li className="tile">
             <p className="label">5 · Accessibility</p>
@@ -152,19 +217,19 @@ export default function LocketDeck() {
               <img src={goodCard} alt="Heart-shaped locket illustration" />
             </span>
             <div>
-              <p className="label">Product page A</p>
+              <p className="label">Product copy</p>
               <h3>Made for memories</h3>
-              <p>How many photos fit?</p>
+              <p>Lovely. How many photos fit?</p>
             </div>
           </div>
           <div className="example product-fact">
-            <p className="label">Product page B</p>
+            <p className="label">Product copy with the answer</p>
             <h3>Holds two photos</h3>
             <p>One photo in each side of the locket.</p>
           </div>
         </div>
         <Value
-          why="People can rule a product in or out before they order. Search systems have a clear fact to retrieve."
+          why="Shoppers can decide before they order. Search and answer tools have a clear fact to pull from the page."
           check="Find the fact on the page. On a public URL, use Search Console to check indexability."
           keep="The URL and the exact copy. Check that relevant product markup agrees with the page."
         />
@@ -173,31 +238,32 @@ export default function LocketDeck() {
       <Slide topic="Privacy" labelledBy="privacy-title">
         <header className="slide-heading">
           <p className="label">2 of 6 · Privacy</p>
-          <h2 id="privacy-title">I said no. Did the store listen?</h2>
+          <h2 id="privacy-title">What happens when I decline cookies?</h2>
           <p className="takeaway">
-            <strong>Shopping works either way.</strong> Verify what changes behind the banner.
+            <strong>I declined optional tracking cookies.</strong> Can I still shop, and what does
+            the browser send?
           </p>
         </header>
         <div className="split network-pair">
           <figure className="media-box">
-            <h3>Decline → Add to bag</h3>
+            <h3>Decline optional cookies → Add to bag</h3>
             <img
               src={networkDecline}
               alt="Chrome Network panel shows one cart.gif request after Decline. The optional-pixel.gif row is absent."
             />
-            <p>The cart request appears.</p>
+            <p>Cart request only in this demo.</p>
           </figure>
           <figure className="media-box">
-            <h3>Accept → Add to bag</h3>
+            <h3>Accept optional cookies → Add to bag</h3>
             <img
               src={networkAccept}
               alt="Chrome Network panel shows cart.gif and optional-pixel.gif after Accept."
             />
-            <p>The cart and optional pixel appear.</p>
+            <p>Cart request plus the optional tracking request.</p>
           </figure>
         </div>
         <p className="small">
-          <strong>Chrome DevTools capture from a local demo.</strong>{' '}
+          <strong>Chrome Network shows what the browser sends in this demo.</strong>{' '}
           <a className="screen-only" href={paths.file('demos/network.html')}>
             Try it
           </a>
@@ -207,7 +273,7 @@ export default function LocketDeck() {
           </span>
         </p>
         <Value
-          why="A choice only builds trust when the store respects it."
+          why="People who decline analytics or ad cookies should still be able to shop."
           check="Use fresh sessions. Record before choosing. Repeat the same cart action in both."
           keep="Region, choice, request details and whether the cart still worked."
         />
@@ -216,7 +282,7 @@ export default function LocketDeck() {
       <Slide topic="A/B testing" labelledBy="tests-title">
         <header className="slide-heading">
           <p className="label">3 of 6 · A/B testing</p>
-          <h2 id="tests-title">Which button makes it easier for me?</h2>
+          <h2 id="tests-title">B is ahead. Would you ship it?</h2>
           <p className="takeaway">
             <strong>Randomly give each shopper one label.</strong> Measure whether more start adding
             a photo.
@@ -246,14 +312,14 @@ export default function LocketDeck() {
             </div>
           </div>
           <figcaption className="small caption">
-            Example on a 0 to 100% scale. The observed lift is 4 percentage points. Keep the result
-            open at this sample size and watch for a drop in orders.
+            Example data. B is 4 percentage points ahead. With 100 shoppers per group, keep
+            following the test plan. Watch for a drop in orders.
           </figcaption>
         </figure>
         <Value
           why="A clearer button might help shoppers start. The experiment gives the client evidence for that decision."
           check="Set the metric, sample size and stopping rule up front. Keep every shopper in their assigned group."
-          keep="Both rates, the uncertainty, the order guardrail and the decision."
+          keep="Both rates, the uncertainty, the effect on orders and the decision."
         />
       </Slide>
 
@@ -263,53 +329,28 @@ export default function LocketDeck() {
           <h2 id="speed-title">Will the button stay where I tap?</h2>
         </header>
         <div className="split evidence performance">
-          <figure>
-            <div className="media-box">
-              <video
-                className="screen-only"
-                src={shiftVideo}
-                poster={demoShift}
-                controls
-                muted
-                playsInline
-                preload="auto"
-                aria-label="Six-second demo showing a late banner move the Add to bag button"
-              />
-              <img
-                className="print-only"
-                src={demoShift}
-                alt="A late banner makes the tap hit Add gift wrap on the left. On the right, reserved space keeps Add to bag under the tap."
-              />
-            </div>
-            <figcaption className="small caption">
-              Same tap, two outcomes.{' '}
-              <a className="screen-only" href={paths.file('demos/shift.html')}>
-                Try the demo
-              </a>
-            </figcaption>
-          </figure>
+          <TapClip demoHref={paths.file('demos/shift.html')} />
           <div className="demo-copy">
             <h3>Leave room for the banner.</h3>
-            <p>Then it can load without pushing the button away from my finger.</p>
             <dl className="steps compact">
               <div>
-                <dt>Show up</dt>
-                <dd>I see the locket fast.</dd>
+                <dt>Show up · LCP</dt>
+                <dd>How soon I see the main content.</dd>
               </div>
               <div>
-                <dt>Respond</dt>
-                <dd>The page reacts as soon as I tap.</dd>
+                <dt>Respond · INP</dt>
+                <dd>How quickly I see a response after I tap.</dd>
               </div>
               <div>
-                <dt>Stay still</dt>
-                <dd>Nothing moves under my finger.</dd>
+                <dt>Stay still · CLS</dt>
+                <dd>How much the layout jumps unexpectedly.</dd>
               </div>
             </dl>
           </div>
         </div>
         <Value
-          why="A late layout shift can make a correct tap add the wrong item."
-          check="Load a fresh product page on a phone. Watch the button as late content arrives."
+          why="A late layout shift can turn a cart action into a purchase."
+          check="Reload on a phone and watch Add to bag as late content arrives."
           keep="A before-and-after recording and the device or network used."
         />
       </Slide>
@@ -319,8 +360,8 @@ export default function LocketDeck() {
           <p className="label">5 of 6 · Accessibility</p>
           <h2 id="keyboard-title">How do I know it’s in my bag?</h2>
           <p className="takeaway">
-            A <strong>screen reader</strong> reads the page out loud for shoppers who can’t see the
-            screen.
+            With a keyboard and <strong>screen reader</strong>, can I find the button and hear that
+            it worked?
           </p>
         </header>
         <div className="split evidence screen-reader">
@@ -362,7 +403,7 @@ export default function LocketDeck() {
             </div>
             <div>
               <dt>Confirm it</dt>
-              <dd>Orca reads what went into the bag.</dd>
+              <dd>Listen for what went into the bag.</dd>
             </div>
           </dl>
         </div>
@@ -386,8 +427,8 @@ export default function LocketDeck() {
             <div>
               <strong className="metric">86%</strong>
               <p>
-                of surveyed blind, low-vision and deafblind web shoppers reported problems at least
-                sometimes.
+                of surveyed blind, low-vision and deafblind web shoppers encountered accessibility
+                problems at least sometimes.
               </p>
             </div>
             <div>
@@ -432,9 +473,7 @@ export default function LocketDeck() {
             <p className="label">Demo order confirmed</p>
             <h3>DEMO-1042</h3>
             <p>Heart Locket · USD 129 merchandise value</p>
-            <p className="small">
-              Revisiting the confirmation should send zero new purchase events.
-            </p>
+            <p className="small">Reopen the receipt. How many new purchase events should appear?</p>
           </div>
           <figure className="media-box">
             <img
@@ -494,40 +533,38 @@ export default function LocketDeck() {
         <header className="slide-heading">
           <p className="label">Recap</p>
           <h2 id="recap-title">Six things to remember</h2>
-          <p className="takeaway">
-            <strong>Find it. Buy it. Trust it.</strong> One short rule for each question.
-          </p>
+          <p className="takeaway">Pick one of these for your next storefront preview.</p>
         </header>
         <ol className="rules tiles">
           <li className="tile">
             <p className="label">1 · Search &amp; AI</p>
-            <h3>Say it in words.</h3>
-            <p>“Will it hold two photos?”</p>
+            <h3>Answer the buying question.</h3>
+            <p>Find the key fact in visible copy.</p>
           </li>
           <li className="tile">
             <p className="label">2 · Privacy</p>
-            <h3>Decline means decline.</h3>
-            <p>“I said no. Did the store listen?”</p>
+            <h3>Honor the cookie choice.</h3>
+            <p>Check both the cart and optional tracking.</p>
           </li>
           <li className="tile">
             <p className="label">3 · A/B testing</p>
-            <h3>Set the rules first.</h3>
-            <p>“Which button makes it easier for me?”</p>
+            <h3>Write the test plan first.</h3>
+            <p>Choose the measure and stopping rule.</p>
           </li>
           <li className="tile">
             <p className="label">4 · Speed</p>
-            <h3>Show up. Respond. Stay still.</h3>
-            <p>“Will the button stay where I tap?”</p>
+            <h3>Keep the tap on target.</h3>
+            <p>Reload on a phone and watch for jumps.</p>
           </li>
           <li className="tile">
             <p className="label">5 · Accessibility</p>
             <h3>Name it. Reach it. Confirm it.</h3>
-            <p>“How do I know it’s in my bag?”</p>
+            <p>Try the whole task with assistive tech.</p>
           </li>
           <li className="tile">
             <p className="label">6 · Analytics</p>
-            <h3>One order, one purchase event.</h3>
-            <p>“I placed one order. Did it count once?”</p>
+            <h3>Trace one order.</h3>
+            <p>Check the purchase event and reload.</p>
           </li>
         </ol>
       </Slide>
@@ -535,13 +572,16 @@ export default function LocketDeck() {
       <Slide topic="Quiz" labelledBy="quiz-title">
         <header className="slide-heading">
           <p className="label">Quick quiz · 60 seconds</p>
-          <h2 id="quiz-title">What would make this easier for me?</h2>
+          <h2 id="quiz-title">You’re on preview duty. Pick a case.</h2>
         </header>
         <ol className="quiz quiz-six">
           <li>The locket capacity is only on an image. What would you change?</li>
-          <li>The cart works after Decline, but an optional pixel fires. What would you check?</li>
+          <li>
+            After I decline optional cookies, the demo tracking request still fires. What would you
+            check?
+          </li>
           <li>B gets 24 photo starts and A gets 20, out of 100 each. Ship B?</li>
-          <li>A late banner moves Add to bag under your thumb. What would you change?</li>
+          <li>You aim for Add to bag. A banner moves Buy now under your thumb. What’s the fix?</li>
           <li>Add to bag works with Enter, but the screen reader stays quiet. What’s missing?</li>
           <li>One order produced two purchase requests. Where would you look?</li>
         </ol>
@@ -591,13 +631,9 @@ export default function LocketDeck() {
           <div className="cover-copy">
             <p className="label">Thank you</p>
             <h2 id="thanks-title">Would I shop here again?</h2>
-            <p>
-              Yes, if I can <strong>find it, buy it and trust the store</strong> to respect my
-              choices.
-            </p>
+            <p>Two photos fit. My cookie choice stuck. And I bought the locket when I meant to.</p>
             <p className="next-preview">
-              Which check will you try on your next store preview? Try it, then post what happened
-              in Slack.
+              On your next preview, run one check. Share the steps and what happened in Slack.
             </p>
             <p className="small">
               <Link className="screen-only" to={`${paths.notes}#guide`}>
@@ -634,7 +670,7 @@ export default function LocketDeck() {
           <li className="tile">
             <a href="#17">
               <span className="label">Slide 17 · Privacy</span>
-              <h3>Decline, but Google still loads?</h3>
+              <h3>Why do I see a request after declining cookies?</h3>
               <p>Cookieless pings, fresh windows, adding a pixel</p>
             </a>
           </li>
@@ -683,11 +719,11 @@ export default function LocketDeck() {
           items={[
             {
               q: 'What’s the real difference between SEO and AEO?',
-              a: 'SEO gets the page into the list of results. AEO gets its facts into the AI’s answer. The work is mostly the same: clear, true text on a page that loads well.',
+              a: 'SEO helps a page be discovered in search. AEO focuses on answers. Both benefit from accessible pages and clear, accurate facts.',
             },
             {
               q: 'Do we need an llms.txt file?',
-              a: 'No. Google’s guide to AI search (May 2026) says no special AI files, markup or Markdown copies are needed. Normal good pages are what it uses.',
+              a: 'Google’s AI search guidance calls for the usual search fundamentals. A separate AI file is unnecessary for Google’s AI search features.',
             },
             {
               q: 'Does structured data (JSON-LD) help?',
@@ -712,7 +748,7 @@ export default function LocketDeck() {
       </Slide>
 
       <Slide topic="Backup · Privacy" className="backup" backup labelledBy="qa-privacy">
-        <Remember>Decline means decline.</Remember>
+        <Remember>Honor the cookie choice.</Remember>
         <header className="slide-heading">
           <p className="label">Backup · 2 · Privacy</p>
           <h2 id="qa-privacy">Questions about privacy</h2>
@@ -720,7 +756,7 @@ export default function LocketDeck() {
         <Questions
           items={[
             {
-              q: 'After Decline, I still see a request to Google. Wrong?',
+              q: 'I declined optional cookies. Why is there a Google request?',
               a: 'Basic Consent Mode blocks Google tags before consent. Advanced mode can send cookieless pings when denied. Check the tag configuration and which consent category applies.',
             },
             {
@@ -760,8 +796,8 @@ export default function LocketDeck() {
               a: 'Set the sample and schedule before launch. Cover normal shopping cycles and account for promotions in the plan.',
             },
             {
-              q: 'Why not check the results every day?',
-              a: 'Checking daily and stopping on a good day (“peeking”) makes false wins far more likely. Decide when to stop before you start.',
+              q: 'Can we check the results during the test?',
+              a: 'Check that the experiment is healthy. For a fixed-horizon test, follow the stopping rule even if one version looks ahead early.',
             },
             {
               q: 'What if it’s a tie?',
@@ -789,10 +825,10 @@ export default function LocketDeck() {
             },
             {
               q: 'Doesn’t Google ignore shifts after a tap?',
-              a: 'Only for 500 ms after the shopper’s own tap or key press, like opening a menu. The banner in the demo moved by itself, so it counts.',
+              a: 'Shifts shortly after qualifying input can be excluded. Watch for late content that moves the target before the shopper acts.',
             },
             {
-              q: 'Does Safari measure CLS?',
+              q: 'How do we check this on an iPhone?',
               a: 'Use Chromium tools to trace shifts. Reproduce the physical tap on an actual iPhone when that device matters to your shoppers.',
             },
             {
@@ -809,7 +845,7 @@ export default function LocketDeck() {
         />
         <Word label="Google’s names">
           Show up is LCP (2.5 s or less). Respond is INP (200 ms or less). Stay still is CLS (0.1 or
-          less). Good means 3 in 4 real visits hit them.
+          less). Assess each metric at the 75th percentile of real visits.
         </Word>
       </Slide>
 
@@ -827,7 +863,7 @@ export default function LocketDeck() {
             },
             {
               q: 'Can’t we install an accessibility widget?',
-              a: 'No. Overlays don’t fix the code, and users often find them in the way. The US FTC fined accessiBe $1M in 2025 for claiming its widget made sites compliant.',
+              a: 'Check whether someone can finish the actual task. Fix names, focus, errors and status messages where the problem occurs.',
             },
             {
               q: 'Which screen reader should I try?',
@@ -907,14 +943,14 @@ export default function LocketDeck() {
                 Find the key product fact in visible copy. On a public page, check index status.
               </td>
               <td>
-                <kbd>Ctrl</kbd>+<kbd>F</kbd>, view source
+                <kbd>Ctrl</kbd>+<kbd>F</kbd>, Search Console
               </td>
             </tr>
             <tr>
               <th scope="row">Privacy</th>
               <td>
-                Compare fresh Accept and Decline sessions. Verify cart actions and each configured
-                tag’s behavior.
+                Accept and decline optional cookies in fresh sessions. Check the cart and configured
+                tags.
               </td>
               <td>DevTools Network tab</td>
             </tr>
@@ -949,8 +985,8 @@ export default function LocketDeck() {
           </tbody>
         </table>
         <Word label="Report a bug">
-          Page and device, your steps, what happened, what you expected. “On the mobile product
-          page, I tapped Add to bag as the banner loaded. Gift wrap went in. I expected the locket.”
+          Page and device, your steps, what happened, what you expected. “On the demo product page,
+          the shipping banner moved Buy now under my tap. I expected the locket in my bag.”
         </Word>
       </Slide>
     </Deck>
