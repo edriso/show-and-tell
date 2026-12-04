@@ -34,6 +34,8 @@ const slideFromHash = () => Math.max(0, Number(window.location.hash.slice(1)) - 
 export function Deck({ children, className, notesHref, width = 1280, height = 720 }: DeckProps) {
   const slides = Children.toArray(children).filter(isValidElement) as ReactElement<SlideProps>[]
   const last = slides.length - 1
+  const firstBackup = slides.findIndex((slide) => slide.props.backup)
+  const talkLast = firstBackup === -1 ? last : firstBackup - 1
   const [current, setCurrent] = useState(() => Math.min(slideFromHash(), last))
   const [scale, setScale] = useState(1)
   const [isFullscreen, setIsFullscreen] = useState(false)
@@ -103,7 +105,7 @@ export function Deck({ children, className, notesHref, width = 1280, height = 72
         ArrowLeft: current - 1,
         PageUp: current - 1,
         Home: 0,
-        End: last,
+        End: talkLast,
       }
       if (event.key in moves) {
         event.preventDefault()
@@ -114,7 +116,14 @@ export function Deck({ children, className, notesHref, width = 1280, height = 72
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [current, last, show, toggleFullscreen])
+  }, [current, last, talkLast, show, toggleFullscreen])
+
+  // A link such as `#16` on a slide jumps straight to that slide.
+  useEffect(() => {
+    const onHash = () => setCurrent(Math.min(slideFromHash(), last))
+    addEventListener('hashchange', onHash)
+    return () => removeEventListener('hashchange', onHash)
+  }, [last])
 
   return (
     <div className={`deck-stage ${className}`}>
@@ -144,7 +153,8 @@ export function Deck({ children, className, notesHref, width = 1280, height = 72
             Previous
           </button>
           <output ref={positionRef} tabIndex={-1} aria-live="polite">
-            {current + 1} / {slides.length} · {slides[current]?.props.topic}
+            {current <= talkLast ? `${current + 1} / ${talkLast + 1}` : current + 1} ·{' '}
+            {slides[current]?.props.topic}
           </output>
           <button
             type="button"

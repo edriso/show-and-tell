@@ -8,6 +8,8 @@ export type SlideProps = {
   className?: string
   /** Id of the slide's heading, so screen readers can name the slide. */
   labelledBy?: string
+  /** A slide kept after the talk for questions. End stops before the first one. */
+  backup?: boolean
   children: ReactNode
 }
 

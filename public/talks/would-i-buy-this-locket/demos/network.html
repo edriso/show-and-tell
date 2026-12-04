@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Network tab lab · Heart Locket</title>
+<style>
+  :root { color-scheme: light; color: #272d1d; background: #f7f8ef; font: 17px/1.5 system-ui, sans-serif; }
+  body { max-width: 720px; padding: 0 20px; margin: 26px auto; }
+  a { color: #4c5d22; }
+  h1, h2, p { margin: 0 0 10px; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.25rem; }
+  .intro { color: #4d5542; }
+  .panel { padding: 16px 20px; margin: 16px 0; border: 1px solid #d4dcc3; border-radius: 12px; background: white; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 10px; }
+  button { border: 1px solid #657a38; background: #e7ecd6; color: inherit; padding: .48em .8em; border-radius: 6px; font: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { color: white; background: #4c5d22; }
+  button:disabled { opacity: .55; cursor: default; }
+  :focus-visible { outline: 3px solid #2764a8; outline-offset: 3px; }
+  output { display: block; min-height: 1.5em; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Network tab lab</h1>
+  <p class="intro">A practice shop with fictional events. All requests load tiny files from this demo.</p>
+  <div class="panel">
+    <h2>Consent and the cart</h2>
+    <p>Open Chrome DevTools → Network. Select All, then choose Decline and add the locket. Clear the log and repeat with Accept.</p>
+    <div class="actions" role="group" aria-label="Optional tracking">
+      <button type="button" id="decline" aria-pressed="false">Decline</button>
+      <button type="button" id="accept" aria-pressed="false">Accept</button>
+    </div>
+    <button type="button" id="add" disabled>Add Heart Locket to bag</button>
+    <output id="bag" aria-live="polite">Choose an option to start.</output>
+  </div>
+  <div class="panel">
+    <h2>One purchase event</h2>
+    <p>Choose Accept and clear the log. Place a demo order, then revisit its confirmation. Select the purchase request and open Payload.</p>
+    <div class="actions">
+      <button type="button" id="order" disabled>Place demo order</button>
+      <button type="button" id="revisit" disabled>Revisit confirmation</button>
+    </div>
+    <output id="confirmation" aria-live="polite">A demo order requires a locket in the bag.</output>
+  </div>
+  <p><a href="../notes/#network-lab">Back to the team guide</a></p>
+</main>
+<script>
+  const decline = document.querySelector('#decline');
+  const accept = document.querySelector('#accept');
+  const add = document.querySelector('#add');
+  const order = document.querySelector('#order');
+  const revisit = document.querySelector('#revisit');
+  const bag = document.querySelector('#bag');
+  const confirmation = document.querySelector('#confirmation');
+  const requests = new Set();
+  let allowed = false;
+  let count = 0;
+  let ordered = false;
+  let step = 0;
+
+  function record(name, fields) {
+    const params = new URLSearchParams({ ...fields, step: ++step });
+    const image = new Image();
+    requests.add(image);
+    const release = () => requests.delete(image);
+    image.onload = release;
+    image.onerror = release;
+    image.src = `requests/${name}.gif?${params}`;
+  }
+
+  function chooseConsent(value) {
+    allowed = value;
+    decline.setAttribute('aria-pressed', String(!value));
+    accept.setAttribute('aria-pressed', String(value));
+    add.disabled = ordered;
+    bag.textContent = value ? 'Optional tracking accepted.' : 'Optional tracking declined.';
+  }
+
+  decline.addEventListener('click', () => chooseConsent(false));
+  accept.addEventListener('click', () => chooseConsent(true));
+
+  add.addEventListener('click', () => {
+    count += 1;
+    bag.textContent = `Heart Locket added. Quantity in bag: ${count}.`;
+    order.disabled = false;
+    record('cart', { event: 'add_to_cart', item: 'heart-locket', quantity: count });
+    if (allowed) record('optional-pixel', { event: 'add_to_cart' });
+  });
+
+  order.addEventListener('click', () => {
+    ordered = true;
+    add.disabled = true;
+    order.disabled = true;
+    revisit.disabled = false;
+    const fields = { transaction_id: 'DEMO-1042', value: 129 * count, currency: 'USD' };
+    confirmation.textContent = `Order DEMO-1042 confirmed. Merchandise value: $${fields.value}.`;
+    record('cart', { event: 'order_confirmation', ...fields });
+    if (allowed) record('optional-pixel', { event: 'purchase', ...fields });
+  });
+
+  revisit.addEventListener('click', () => {
+    record('cart', { event: 'order_confirmation', transaction_id: 'DEMO-1042' });
+    confirmation.textContent = 'Order DEMO-1042 reopened. No new purchase request.';
+  });
+</script>
+</body>
+</html>

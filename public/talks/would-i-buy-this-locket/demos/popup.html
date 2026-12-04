@@ -1,43 +1,24 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Popup demo</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popup image comparison · Heart Locket</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Ubuntu", sans-serif; width: 420px; height: 760px; overflow: hidden; position: relative; background: #fff; color: #1c1c1c; }
-  .label { margin: 0; padding: 12px 18px; font-size: 18px; font-weight: 700; background: #efeae2; }
-  .label.a { color: #b3261e; } .label.b { color: #0f7a4a; }
-  header { display: flex; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid #eee; font-weight: 700; }
-  .hero { margin: 14px 18px; height: 150px; border-radius: 12px; background: linear-gradient(160deg, #f5ece0, #ede1cf); padding: 18px; }
-  .hero b { font-size: 22px; display: block; margin-bottom: 6px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 18px; }
-  .grid div { height: 120px; border-radius: 10px; background: #f3efe8; }
-  .scrim { position: absolute; inset: 0 0 58px; background: rgba(18,26,51,.45); display: flex; align-items: center; justify-content: center; top: 44px; }
-  .pop { width: 360px; background: #fff; border-radius: 14px; overflow: hidden; }
-  .pop .media { width: 360px; height: 208px; background: #e9e4dc; }
-  .pop img { display: block; width: 360px; height: 208px; object-fit: cover; }
-  .pop p { margin: 12px 16px 4px; font-weight: 700; font-size: 18px; } .pop small { display: block; margin: 0 16px 14px; color: #555; }
-  .meter { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: #1d2030; color: #eef0f8; display: grid; grid-template-columns: .8fr 1fr 1.1fr; align-items: center; padding: 0 14px; font-size: 12px; gap: 8px; }
-  .meter b { font-family: "Ubuntu Mono", monospace; font-size: 21px; display: block; }
-  .bad { color: #ff9b8f; } .good { color: #8fe3b4; } .wait { color: #f3d38b; }
-</style></head><body>
-<p class="label" id="label"></p>
-<header><span>Acme Jewelry</span><span>Bag (0)</span></header>
-<div class="hero"><b>Lockets that hold your people</b>Engraved by hand, shipped in 2 days.</div>
-<div class="grid"><div></div><div></div><div></div><div></div></div>
-<div class="scrim"><div class="pop"><div class="media"><img id="img" width="360" height="208" alt="Welcome to Acme"></div><p>10% off your first order</p><small>Join the list for news and new designs.</small></div></div>
-<div class="meter"><span>Time<b id="t">0.0 s</b></span><span>Data downloaded<b id="mb">0.00 MB</b></span><span>Google&#39;s load time (LCP)<b id="lcp" class="wait">waiting...</b></span></div>
-<script>
-  const heavy = new URLSearchParams(location.search).get('img') === 'gif';
-  document.getElementById('label').textContent = heavy ? 'Popup: 3.6 MB animated GIF' : 'Popup: 15 KB still image';
-  document.getElementById('label').className = 'label ' + (heavy ? 'a' : 'b');
-  document.getElementById('img').src = heavy ? 'welcome.gif' : 'welcome.webp';
-  let lcp = null, done = false;
-  new PerformanceObserver((l) => { const e = l.getEntries().at(-1); lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });
-  const t = document.getElementById('t');
-  (function tick() { if (!done) t.textContent = (performance.now() / 1000).toFixed(1) + ' s'; requestAnimationFrame(tick); })();
-  addEventListener('load', () => setTimeout(() => {
-    done = true; const el = document.getElementById('lcp');
-    el.textContent = (lcp / 1000).toFixed(1) + ' s'; el.className = lcp > 4000 ? 'bad' : lcp > 2500 ? 'wait' : 'good';
-    window.lcpFinal = lcp;
-  }, 300));
-  window.setMb = (b) => { document.getElementById('mb').textContent = (b / 1e6).toFixed(2) + ' MB'; };
-</script></body></html>
+  :root { color-scheme: light; color: #272d1d; background: #f7f8ef; font: 17px/1.5 system-ui, sans-serif; }
+  body { max-width: 720px; margin: 28px auto; padding: 0 20px; }
+  h1 { font-size: 2rem; margin-bottom: 6px; }
+  video { display: block; width: 100%; max-width: 560px; border-radius: 12px; }
+  a { color: #4c5d22; }
+</style>
+</head>
+<body>
+<main>
+  <h1>How much does the popup cost to load?</h1>
+  <p>This recording compares two versions of the same welcome popup in a demo shop. The animated image is about 3.6 MB. The still is about 15 KB.</p>
+  <video src="../media/popup.mp4" poster="../img/demo-popup.png" controls muted playsinline preload="metadata" aria-label="Side-by-side recording of a popup with an animated image and a much smaller still image"></video>
+  <p>Watch the download meter and when each image appears. The numbers describe these recorded runs. In a real preview, use Network to check transfer size and a Performance trace to see whether the popup affected the main content.</p>
+  <p><a href="../notes/#g-speed">Back to the speed check</a></p>
+</main>
+</body>
+</html>

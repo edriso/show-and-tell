@@ -5,7 +5,7 @@ export default {
   date: '2026-12-04',
   event: 'NoTambourine · Learn Friday',
   summary:
-    'One shopping trip, six checks: search and AI, privacy, A/B testing, performance, accessibility and analytics, each from the shopper’s side.',
+    'One shopping trip, six checks: search and AI, privacy, A/B testing, speed, accessibility and analytics, each from the shopper’s side.',
   duration: '10 minutes',
   deck: () => import('./Deck'),
   notes: () => import('./Notes'),
