@@ -58,14 +58,43 @@ preview`, print the talk's slides and notes pages to PDF (Chrome, no headers), a
 - **Content is kept as presented.** When adding a talk from an existing deck, port the words as
   they are. Fix layout, not wording, unless asked.
 
+## Writing a talk
+
+The locket talk is the reference. New talks follow the same voice and shape.
+
+- **One story, start to finish.** Follow one person through one task (the locket talk follows one
+  shopper from search to order). Open with a small puzzle, come back to it mid-talk and close by
+  answering it.
+- **Every slide asks one question** a real person would ask, as the heading ("Will the button stay
+  where I tap?"). The takeaway line under it answers it in one sentence.
+- **Plain words.** Short sentences, contractions, no em dashes. Name a term only when the audience
+  will hear it elsewhere, and explain it in one sentence the first time: "A crawler is a program
+  that visits web pages so search tools can find them." Prefer "the page jumps" to "layout shift".
+- **Show, then name.** A demo, screenshot or recording first, the jargon (LCP, CRO, AEO) after,
+  in small print or in the notes.
+- **The same strip on each check slide:** three short points, usually "Why it matters", "Check
+  it" and "Keep as evidence". "Check it" is something a person can do today with a browser.
+- **Honest numbers.** Label made-up data ("Example data"), say who a survey asked, link the
+  source, and don't round a claim up. If 100 shoppers can't settle a result, say so.
+- **Honest examples.** Demos are simulated and say so. Never present a trick (fake countdowns,
+  fake scarcity) as a good result.
+- **Slides stay light; notes carry the detail.** A slide has a heading, one visual and the strip.
+  Steps, caveats and links go in the notes, under one section per check.
+- **Questions get backup slides.** Put likely questions and short answers after the closing slide
+  (`<Slide backup>`), plus a one-page cheat sheet.
+- **The presenter script is spoken English.** One timeline entry per slide with its start time,
+  adding up to the talk length. Lines to say go in quotes, stage directions ("Pause for answers.",
+  "Point left.") stay plain. Ask the room questions and wait for answers. Plan a fallback for any
+  demo that can fail ("If the audio fails, explain the difference yourself.").
+- **Nobody's name on the pages.** No presenter name on slides, notes or PDFs, and no client names,
+  revenue or internal setup details. The site is public.
+
 ## Conventions
 
 - Function components and named exports, except the default export a lazy loader needs.
 - One component per file when it's exported (oxlint's fast-refresh rule enforces it).
 - Comments only for a decision that isn't obvious from the code.
-- Plain, short English in the UI and docs. No em dashes.
-- Slides are for juniors too: explain a term the first time it appears (screen reader, SEO,
-  tracking scripts), and make every "Dev check" something a person can do right now.
+- Plain, short English in the UI and docs. No em dashes. Talk wording follows "Writing a talk".
 - Accessibility: every image has real alt text, every slide is labelled by its heading, videos
   have an `aria-label`, and focus stays visible.
 

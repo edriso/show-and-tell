@@ -476,7 +476,7 @@ export default function LocketDeck() {
 
       <Slide topic="A/B testing" labelledBy="tests-title">
         <header className="slide-heading">
-          <p className="label">6 of 6 · A/B testing</p>
+          <p className="label">6 of 6 · A/B testing for CRO</p>
           <h2 id="tests-title">B gets more people to pick a photo. Ship it?</h2>
           <p className="takeaway">
             <strong>Same locket. Same photo chooser.</strong> Randomly show each shopper one button
@@ -512,11 +512,17 @@ export default function LocketDeck() {
           </figcaption>
         </figure>
         <Value
-          items={evidence(
-            'Analytics gives us the counts. A random split makes the two labels fair to compare.',
-            'Before starting, decide how many shoppers you need and when to stop. Count orders too.',
-            'Save how many saw each label, chose a photo and ordered.',
-          )}
+          items={[
+            [
+              'What CRO means',
+              'Conversion rate optimization means getting a bigger share of visitors to take a step, like placing an order.',
+            ],
+            [
+              'Check it',
+              'Before starting, decide how many shoppers you need and when to stop. Count orders too.',
+            ],
+            ['Keep as evidence', 'Save how many saw each label, chose a photo and ordered.'],
+          ]}
         />
       </Slide>
 
@@ -662,9 +668,6 @@ export default function LocketDeck() {
             <p className="label">Thank you</p>
             <h2 id="thanks-title">Would I shop here again?</h2>
             <p>Two photos fit. My cookie choice stuck. And I bought the locket when I meant to.</p>
-            <p className="next-preview">
-              On your next preview, run one check. Share the steps and what happened in Slack.
-            </p>
             <p className="small">
               <Link className="screen-only" to={`${paths.notes}#guide`}>
                 Take the checks with you in the team guide

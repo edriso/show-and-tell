@@ -69,82 +69,143 @@ export default function LocketNotes() {
         <li>
           <time>0:00</time>
           <div>
-            <strong>1 to 2 · The setup</strong>“I need a locket for two photos. I aim for Add to bag
-            and a shipping banner pops in. What did I actually press?” Pause. “We’ll come back to
-            that tap.”
+            <strong>1 · Would I buy this locket?</strong>“Today I want to take you through a small
+            shopping journey. I want a locket that holds two photos. I’m about to tap Add to bag,
+            but just before I tap, a shipping banner appears. What do you think I actually pressed?”
+            Smile and give people a few seconds to guess. “We’ll find out in a minute. But first, I
+            need to find the right locket.”
           </div>
         </li>
         <li>
-          <time>0:40</time>
+          <time>0:25</time>
           <div>
-            <strong>3 · Search and AI</strong>“I could give ChatGPT a product link and ask if two
-            photos fit. Or I could ask it to find a locket and follow up on one it finds.” Point to
-            the fact we control. “The page should say ‘Holds two photos.’”
+            <strong>2 · One shopper, six checks</strong>“We’ll follow the same shopper throughout
+            this talk: how I find the product, what happens when I decline cookies, and whether I
+            can easily buy it. Then what we can measure as developers, and how we use it to improve
+            the shopping experience.”
           </div>
         </li>
         <li>
-          <time>1:45</time>
+          <time>0:50</time>
           <div>
-            <strong>4 · Privacy</strong>“My cookie choice comes first. If I decline optional
-            tracking, can I still shop?” Point at the two cart requests and the extra request after
-            Accept. “For our measurement example, imagine I accept.”
+            <strong>3 · Search and AI</strong>Point left: “A friend sends me a product link. I give
+            it to ChatGPT and ask, ‘Can this locket hold two photos?’” Point right: “Or I don’t have
+            a link yet, so I ask, ‘Find me a heart locket that holds two photos.’” Explain crawler
+            (a program that visits pages so search tools can find them) and AEO (answer engine
+            optimization). “If the locket holds two photos, the product page should clearly say
+            that. It helps both shoppers and search tools.”
+          </div>
+        </li>
+        <li>
+          <time>1:50</time>
+          <div>
+            <strong>4 · What happens when I decline cookies?</strong>“I decline optional cookies.
+            Should I still be able to shop normally? Of course.” Point to the cart requests on both
+            sides. “The cart works on both sides. In this demo, the extra tracking request only
+            shows up when I accept. We can check this in Chrome’s Network tab.” Then: “For our
+            analytics examples later, let’s imagine I accepted. Now, back to that tap.”
           </div>
         </li>
         <li>
           <time>2:40</time>
           <div>
-            <strong>5 · Speed</strong>“Back to that tap. Watch the blue dot on the left.” Play the
-            clip. Pause for the demo order to land. “Well, at least shipping was free.” Point to the
-            right. “Giving the banner space keeps the tap on Add to bag.”
+            <strong>5 · Will the button stay where I tap?</strong>“Watch the blue dot. That’s where
+            I’m trying to tap.” Play the clip and wait for the $129 demo order. “Well… at least
+            shipping was free!” Pause, then point right: “We reserved space for the banner, so the
+            button stays where I expect.” Three questions: does the page load quickly, does it
+            respond quickly when I tap, do things stay where I expect? “Performance isn’t just a
+            good score. It’s about the site feeling good to use.”
           </div>
         </li>
         <li>
           <time>3:40</time>
           <div>
-            <strong>6 to 7 · Accessibility</strong>“Could I pick both photos and add the locket
-            without a mouse?” Play Orca with audio. Ask what it announced. On slide 7, ask what
-            happens if the photo picker needs a mouse. “In that survey, almost half of the people
-            who use websites said they’d go to another business if they had trouble using its
-            website.” Then try the whole task through test checkout.
+            <strong>6 · What does the shopper hear?</strong>“Let’s shop with a keyboard and a screen
+            reader. Listen to the difference.” Play the Orca clip. “First I just hear ‘push button.’
+            I don’t know what it does or whether it worked. Second, I hear ‘Add to bag,’ and on the
+            bag link I hear the locket was added.” Three checks: can I reach it, do I know what it
+            does, do I know it worked? If the audio fails, explain the difference yourself.
           </div>
         </li>
         <li>
-          <time>5:00</time>
+          <time>4:30</time>
           <div>
-            <strong>8 · Analytics</strong>“The store records which label I saw. What if I open the
-            chooser and cancel?” Pause. “Zero photos selected. After I choose the first valid one,
-            that’s one. If I buy and reopen my receipt, that’s still one purchase.”
+            <strong>7 · Can I finish checkout on my own?</strong>“What if I can’t even reach that
+            point? Imagine our photo picker only works with a mouse.” In the survey, about four in
+            ten website users said they’d go to another business if they had trouble using its
+            website. “So try the whole journey: pick both photos, add to bag, finish a test checkout
+            with a keyboard and screen reader.”
           </div>
         </li>
         <li>
-          <time>6:12</time>
+          <time>5:10</time>
           <div>
-            <strong>9 · A/B testing</strong>“Now repeat with two groups. Of 100 shoppers shown A, 20
-            chose a photo. Of 100 shown B, 24 did. Would you ship B on Friday?” Pause. “I’d follow
-            the test plan and check if orders held up.”
+            <strong>8 · What did analytics actually count?</strong>“I open the photo picker, then
+            cancel. How many photos did I select?” Wait for an answer. “Zero! Only record a
+            selection when the store accepts my photo, and don’t send the photo itself.” Then: “If I
+            buy one locket and refresh the confirmation, it’s still one purchase. Count the right
+            things before using the numbers.”
+          </div>
+        </li>
+        <li>
+          <time>6:10</time>
+          <div>
+            <strong>9 · B gets more people to pick a photo. Ship it?</strong>“CRO, conversion rate
+            optimization, is helping a bigger share of visitors complete an action, like placing an
+            order. A says ‘Customize,’ B says ‘Add your photo.’ Same picker, each shopper randomly
+            sees one and stays on it.” Point to the numbers: 20 of 100 vs 24 of 100. “Would you ship
+            B today?” Pause. “I’d wait. Let the test finish as planned and check whether more people
+            completed their orders.”
           </div>
         </li>
         <li>
           <time>7:20</time>
           <div>
-            <strong>10 to 11 · Take it back to work</strong>“Same five pages, same scan. Three
-            flagged pages became one.” Name what was measured. Ask everyone to pick one check for
-            their next preview.
+            <strong>10 · What changed for the client?</strong>“Last week, three of the five pages we
+            tested had a button without an accessible name. This week, same five pages, only one.
+            The client can see what improved and what still needs work. A few clear numbers and a
+            simple explanation are often enough.”
           </div>
         </li>
         <li>
-          <time>8:10</time>
+          <time>7:55</time>
           <div>
-            <strong>12 to 13 · Quick quiz</strong>“Pick one case. Drop the number and the first
-            thing you’d check in chat.” After a minute, show the answers.
+            <strong>11 · Six things to remember</strong>“Next time you test a store, think about the
+            shopper. Can I find the product? Does the store respect my cookie choice? Can I tap the
+            right button? Can I finish my purchase? Are we measuring the right things? Can we use
+            those numbers to decide well?”
           </div>
         </li>
         <li>
-          <time>9:35</time>
+          <time>8:20</time>
           <div>
-            <strong>14 · Close</strong>“Two photos fit. My cookie choice stuck. I bought it when I
-            meant to. On your next preview, run one check and send enough detail that I can see what
-            happened too.”
+            <strong>12 · Quick quiz</strong>“Your turn. You’re reviewing a store preview. Pick a
+            case, drop the number in chat and the first thing you’d check. Just tell us where you’d
+            start.” Give 45 to 50 seconds. Read out one or two answers.
+          </div>
+        </li>
+        <li>
+          <time>9:15</time>
+          <div>
+            <strong>13 · What evidence would you ask for?</strong>Start with a case someone
+            answered. If nobody did, use case five: “If I open the picker and cancel, we record that
+            I saw the button, but I selected zero photos. That’s easy to reproduce and verify.”
+          </div>
+        </li>
+        <li>
+          <time>9:40</time>
+          <div>
+            <strong>14 · Would I shop here again?</strong>“Back to our question: would I buy this
+            locket? Yes! I found the right product, the store respected my choices, and I bought it
+            when I meant to. That’s the experience we want to build. Thanks, everyone!” Smile, then
+            move to the questions slide.
+          </div>
+        </li>
+        <li>
+          <time>10:00</time>
+          <div>
+            <strong>15 · Questions</strong>“Any questions? We can jump back to any example.” The
+            backup slides 16 to 22 hold short answers and the cheat sheet.
           </div>
         </li>
       </ol>
@@ -584,10 +645,13 @@ export default function LocketNotes() {
           tells us whether it helps shoppers in the test take the action you’re measuring.
         </p>
         <p>
-          <strong>How analytics and A/B testing fit together.</strong> Analytics records the label
-          shown and the first valid photo selected. The A/B test decides who sees each label and
-          compares the share who selected a photo. Use shoppers you can measure under the store’s
-          consent rules. Apply the same rule to both groups.
+          <strong>How CRO, analytics and A/B testing fit together.</strong> Conversion rate
+          optimization (CRO) means getting a bigger share of visitors to take a step that matters.
+          If 5 of every 100 visitors place an order, the order rate is 5%. CRO is the work of
+          raising that rate. Choosing a photo is an earlier step we can measure. Analytics records
+          the label shown and the first valid photo selected. The A/B test decides who sees each
+          label and compares the share who selected a photo. Use shoppers you can measure under the
+          store’s consent rules. Apply the same rule to both groups.
         </p>
         <h3>Write the plan before launch</h3>
         <table>

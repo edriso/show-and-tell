@@ -485,10 +485,6 @@
     max-width: 13ch;
     font-size: 68px;
   }
-  .close p.next-preview {
-    max-width: 37ch;
-    font-size: 23px;
-  }
   .close a {
     color: #e2edbd;
   }
