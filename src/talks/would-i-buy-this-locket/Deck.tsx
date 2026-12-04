@@ -10,7 +10,6 @@ import demoShift from './assets/img/demo-shift.png'
 import goodFocus from './assets/img/good-focus.png'
 import networkAccept from './assets/img/network-accept.png'
 import networkDecline from './assets/img/network-decline.png'
-import networkPhotoSelected from './assets/img/network-photo-selected.png'
 import screenReaderStill from './assets/img/screen-reader.png'
 import networkVideo from './assets/media/network.mp4'
 import screenReaderVideo from './assets/media/screen-reader.mp4'
@@ -428,50 +427,24 @@ export default function LocketDeck() {
       <Slide topic="Analytics" labelledBy="numbers">
         <header className="slide-heading">
           <p className="label">5 of 6 · Analytics</p>
-          <h2 id="numbers">How do we know I chose a photo?</h2>
-          <p className="takeaway">
-            <strong>Analytics records what happened.</strong> Follow three moments from the same
-            locket visit.
-          </p>
+          <h2 id="numbers">Did I actually choose a photo?</h2>
+          <p className="takeaway">Analytics counts what shoppers do.</p>
         </header>
-        <div className="split evidence network-single">
-          <dl className="event-list">
-            <div>
-              <dt>I see “Add your photo”</dt>
-              <dd>Record which label I saw.</dd>
-            </div>
-            <div>
-              <dt>The store accepts my first photo</dt>
-              <dd>Record “photo selected” with the same label.</dd>
-            </div>
-            <div>
-              <dt>I finish checkout</dt>
-              <dd>Record one purchase with the order ID.</dd>
-            </div>
-          </dl>
-          <figure className="media-box">
-            <img
-              src={networkPhotoSelected}
-              alt="Chrome Network shows two demo requests. The selected request contains photo_selected and variant B."
-            />
-            <figcaption className="small caption">
-              The demo sends “photo selected” and the label shown. It keeps the photo private.{' '}
-              <a
-                className="screen-only"
-                href={`${paths.file('demos/network.html')}?variant=B#photo-step`}
-              >
-                Try it
-              </a>
-            </figcaption>
-          </figure>
-        </div>
-        <Value
-          items={evidence(
-            'Reliable counts tell us where shoppers stop.',
-            'Open and cancel the chooser. That should count as zero photos selected.',
-            'Check which label was recorded. Reopen the receipt and look for a second purchase.',
-          )}
-        />
+        <dl className="split examples evidence">
+          <div className="example cream">
+            <dt>I open the photo picker and cancel.</dt>
+            <dd>
+              <strong className="metric">0</strong> photos chosen
+            </dd>
+          </div>
+          <div className="example">
+            <dt>I choose a photo and the store accepts it.</dt>
+            <dd>
+              <strong className="metric">1</strong> photo chosen
+            </dd>
+          </div>
+        </dl>
+        <p className="search-fact">Next, we’ll use this count to compare the two button labels.</p>
       </Slide>
 
       <Slide topic="A/B testing" labelledBy="tests-title">
